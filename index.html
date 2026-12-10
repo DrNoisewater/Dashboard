@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noisewater Labs HQ</title>
+<meta name="description" content="Noisewater Labs HQ — every project and GitHub repo, laid out like a periodic table. Each tile fills with water to show its stage.">
+<meta name="theme-color" content="#0e1412">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316201c'/%3E%3Crect y='38' width='64' height='26' rx='0' fill='%23e3b23c' opacity='.35'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e3b23c'%3ENw%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's own lab bench: confident, tidy, a little playful
+   IDEA: the Nw badge is an element tile, so the studio is a periodic table of its projects
+   PICTURE: each tile is a beaker; its water level is the project's stage
+   COLOUR and TYPE: lab-glass ground, deep ink, Nw gold accent, five validated group colours; Space Grotesk + Inter */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#eef2f0,#0b100e);
+  --bg2:light-dark(#e3eae6,#111a17);
+  --card:light-dark(#ffffff,#151e1b);
+  --card2:light-dark(#f7faf8,#1a2521);
+  --ink:light-dark(#10201a,#e9f0ec);
+  --mute:light-dark(#566861,#8fa39a);
+  --line:light-dark(#d2ddd8,#24312c);
+  --line2:light-dark(#bccac4,#33433d);
+  --gold:#e3b23c;--gold-ink:light-dark(#8a6411,#f0c75e);
+  --desk:light-dark(#3563ea,#5b86f5);
+  --games:light-dark(#f0563f,#f26a52);
+  --tools:light-dark(#14a08e,#1fa896);
+  --hw:light-dark(#9a5bd6,#ad78e6);
+  --classics:light-dark(#d6457f,#e65e95);
+  --shelf:#8c9893;
+  --shadow:light-dark(0 1px 2px #10201a0f,0 1px 2px #0006);
+  --lift:light-dark(0 12px 30px -12px #10201a40,0 14px 34px -12px #000c);
+  --r:14px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C12.5 0 37.5 0 50 5 S87.5 10 100 5 V10 H0Z'/%3E%3C/svg%3E");
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 500px at 85% -10%,color-mix(in oklab,var(--gold) 14%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 10%,color-mix(in oklab,var(--tools) 10%,transparent),transparent 70%),radial-gradient(circle at 1px 1px,color-mix(in oklab,var(--ink) 9%,transparent) 1px,transparent 0);
+  background-size:auto,auto,22px 22px;background-attachment:fixed}
+h1,h2,h3,.sym,.num,.disp{font-family:var(--disp)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mono{font-family:var(--mono);font-size:.86em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.kicker{font:600 11px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- header ---------- */
+.top{display:flex;gap:18px;align-items:center;padding-top:clamp(20px,4vw,44px)}
+.badge{flex:none;width:72px;height:72px;border-radius:16px;background:#16201c;color:var(--gold);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px #e3b23c55,0 10px 30px -12px #e3b23c80}
+.badge b{font:700 32px/1 var(--disp);position:relative;z-index:1;letter-spacing:-.02em}
+.badge small{position:absolute;left:8px;top:6px;font:600 10px/1 var(--mono);color:#e3b23caa;z-index:1}
+.badge .lvl{--c:var(--gold)}
+.ttl{flex:1}
+h1{font-size:clamp(26px,4.2vw,44px);line-height:1.04;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold-ink)}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.tools-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mute);box-shadow:var(--shadow)}
+.pill:hover{border-color:var(--line2);color:var(--ink)}
+.pill .led{width:8px;height:8px;border-radius:50%;background:var(--shelf)}
+.pill .led.ok{background:#2fbf71;box-shadow:0 0 0 3px #2fbf7133}
+.pill .led.busy{background:var(--gold);animation:pulse 1s ease-in-out infinite}
+.pill .led.bad{background:var(--games)}
+@keyframes pulse{50%{opacity:.3}}
+.ico{width:16px;height:16px;flex:none}
+@media(max-width:720px){.top{flex-wrap:wrap}.badge{width:58px;height:58px}.badge b{font-size:26px}.tools-r{width:100%;justify-content:flex-start}}
+
+/* ---------- water ---------- */
+.lvl{position:absolute;left:0;right:0;bottom:0;height:0;background:color-mix(in oklab,var(--c) 20%,transparent);transition:height 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.lvl::before,.lvl::after{content:"";position:absolute;left:0;width:200%;height:10px;bottom:100%;background:color-mix(in oklab,var(--c) 20%,transparent);-webkit-mask:var(--wave) repeat-x 0 0/50% 100%;mask:var(--wave) repeat-x 0 0/50% 100%;animation:wave 7s linear infinite}
+.lvl::after{background:color-mix(in oklab,var(--c) 12%,transparent);height:13px;animation-duration:11s;animation-direction:reverse}
+.lvl i{position:absolute;left:0;right:0;top:0;height:2px;background:color-mix(in oklab,var(--c) 60%,transparent);opacity:.0}
+@keyframes wave{to{transform:translateX(-50%)}}
+.bub{position:absolute;bottom:6%;width:5px;height:5px;border-radius:50%;border:1px solid color-mix(in oklab,var(--c) 70%,transparent);opacity:0;animation:rise 4.5s ease-in infinite;pointer-events:none}
+.bub:nth-child(2){left:28%;animation-delay:1.4s}.bub:nth-child(3){left:62%;animation-delay:2.9s;width:4px;height:4px}.bub:nth-child(4){left:80%;animation-delay:.6s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.8}80%{opacity:.5}100%{transform:translateY(-46px);opacity:0}}
+
+/* ---------- pipeline ---------- */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:26px}
+.stg{position:relative;overflow:hidden;text-align:left;padding:12px 14px 14px;min-height:104px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s;--c:var(--gold)}
+.stg:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.stg[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),var(--lift)}
+.stg.sh{--c:var(--shelf)}
+.stg .n{font:700 36px/1 var(--disp);position:relative;letter-spacing:-.03em}
+.stg .l{font-size:13px;color:var(--mute);position:relative;display:flex;justify-content:space-between;gap:6px;margin-top:4px}
+.stg .k{font:600 10px/1 var(--mono);color:var(--mute);position:relative;opacity:.8}
+@media(max-width:820px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.pipe{gap:6px}.stg{padding:9px 10px;min-height:84px}.stg .n{font-size:26px}.stg .l{font-size:12px}}
+
+/* ---------- insight row ---------- */
+.ins{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px}
+.ins .panel{padding:16px 18px}
+.ins h2{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ins h2 small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.feed button{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:none;border:0;padding:6px 6px;border-radius:9px;text-align:left}
+.feed button:hover{background:var(--card2)}
+.mini{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font:700 13px/1 var(--disp);color:#fff;background:var(--c)}
+.feed .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .s{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .a{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.fresh{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fbf71;margin-right:6px;vertical-align:1px}
+.langs{display:grid;gap:7px}
+.lr{display:grid;grid-template-columns:92px 1fr 22px;gap:10px;align-items:center;font-size:13px;position:relative}
+.lr .bar{height:10px;border-radius:0 4px 4px 0;background:color-mix(in oklab,var(--ink) 70%,var(--bg));min-width:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lr .v{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.lr:hover .bar{background:var(--gold)}
+.ins .foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.ins .foot b{color:var(--ink);font:600 18px/1 var(--disp);margin-right:4px}
+@media(max-width:820px){.ins{grid-template-columns:1fr}}
+
+.tray{margin-top:12px;padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-style:dashed}
+.tray .chip{min-height:34px;font-size:13px}
+
+/* ---------- toolbar ---------- */
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;margin-top:14px;background:linear-gradient(var(--bg) 70%,transparent)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;min-height:40px;display:inline-flex;gap:8px;align-items:center;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--line2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .c{font:500 12px var(--mono);opacity:.6}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.sbox{flex:1 1 150px;position:relative}
+.sbox svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
+.search{width:100%;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 40px 0 38px;font-size:15px;box-shadow:var(--shadow)}
+.search:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #e3b23c40}
+.sbox kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--card2)}
+.sel{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px;box-shadow:var(--shadow)}
+.add{background:var(--gold);color:#16201c;border-color:#c99a2a;font-weight:600}
+.add:hover{background:#ebbf52}
+@media(max-width:720px){.bar{gap:6px}.chip .nm2{display:none}.chip{padding:0 12px}}
+
+/* ---------- table ---------- */
+.sec{margin-top:18px}
+.sec h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sec h2 .c{font:500 12px var(--mono);color:var(--mute)}
+.sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.tile{--c:var(--tools);position:relative;aspect-ratio:1/1.12;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:10px 12px 11px;text-align:left;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s;animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 18ms)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:color-mix(in oklab,var(--c) 55%,var(--line))}
+.tile .cap{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.tile>*:not(.lvl):not(.bub){position:relative}
+.tile .num{font:500 12px/1 var(--mono);color:var(--mute);display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:6px}
+.pips{display:flex;gap:3px}
+.pips i{width:6px;height:6px;border-radius:50%;background:color-mix(in oklab,var(--c) 18%,var(--line))}
+.pips i.on{background:var(--c)}
+.sym{font-size:44px;font-weight:700;line-height:.9;margin:auto 0 6px;color:var(--c);letter-spacing:-.04em}
+.nm{font-weight:600;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
+.st .sep{opacity:.5}
+.flags{display:flex;gap:4px;align-items:center}
+.flag{font:600 9.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 5px;border-radius:5px;background:color-mix(in oklab,var(--c) 14%,var(--card));color:var(--ink)}
+.flag.live{background:#2fbf7122;color:light-dark(#137a43,#5fd895)}
+.star{color:var(--gold);font-size:13px}
+.tile.shelved{--c:var(--shelf)}
+.tile.shelved .sym,.tile.shelved .nm{opacity:.6}
+.tile.shelved .cap{background:repeating-linear-gradient(135deg,var(--shelf) 0 6px,transparent 6px 10px)}
+.empty{color:var(--mute);padding:28px 0;text-align:center;grid-column:1/-1}
+.note{font-size:13px;color:var(--mute);margin:18px 0 0}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sym{font-size:30px}.nm{font-size:12px}.tile{padding:8px 9px;aspect-ratio:1/1.2}.st .lng,.st .sep,.flags{display:none}.pips i{width:5px;height:5px}}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- footer ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);padding:22px 0 6px;border-top:1px solid var(--line);margin-top:28px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+details.io{margin:6px 0 40px;font-size:14px}
+details.io summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);list-style:none;gap:8px}
+details.io summary::before{content:"▸";transition:transform .2s}details.io[open] summary::before{transform:rotate(90deg)}
+details.io textarea{width:100%;min-height:120px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px;font:12px/1.45 var(--mono)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-size:14px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--line2);background:var(--card2)}
+.kb{font-size:12px;color:var(--mute);margin-left:auto}
+.kb kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--card)}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:#050807a8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.scrim.on{display:flex;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--bg);width:min(680px,100%);max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px -20px #000a;overscroll-behavior:contain}
+@keyframes up{from{transform:translateY(50px);opacity:0}}
+@media(min-width:760px){.scrim{align-items:center}.sheet{border-radius:22px}}
+.hero{position:relative;overflow:hidden;padding:22px max(4vw,20px) 20px;background:linear-gradient(160deg,color-mix(in oklab,var(--c) 16%,var(--card)),var(--card));border-bottom:1px solid var(--line)}
+.hero .row1{display:flex;gap:16px;align-items:center;position:relative}
+.big{position:relative;overflow:hidden;width:84px;height:92px;border-radius:14px;background:var(--card);border:1px solid color-mix(in oklab,var(--c) 40%,var(--line));flex:none;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 9px;box-shadow:var(--lift)}
+.big b{font:700 34px/1 var(--disp);color:var(--c);position:relative;letter-spacing:-.04em}
+.big small{position:absolute;left:8px;top:7px;font:500 11px var(--mono);color:var(--mute);z-index:1}
+.hero h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.tag{color:var(--mute);font-size:14px;margin:4px 0 0}
+.xbtn{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;z-index:2}
+.body{padding:4px max(4vw,20px) 0}
+.lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin:20px 0 8px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.seg button{--c2:var(--c);position:relative;overflow:hidden;min-height:58px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:12.5px;padding:6px 4px;display:flex;align-items:flex-end;justify-content:center}
+.seg button>span:last-child{position:relative}
+.seg button .lvl{--c:var(--c2);transition:none}
+.seg button .lvl::before,.seg button .lvl::after{animation:none}
+.seg button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c);font-weight:600}
+.seg button[data-s="-1"]{--c2:var(--shelf)}
+@media(max-width:520px){.seg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.f{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:15px}
+.f:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px color-mix(in oklab,var(--c) 30%,transparent)}
+textarea.f{min-height:76px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.facts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.facts li{font-size:14px;padding-left:18px;position:relative;color:var(--ink)}
+.facts li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--c)}
+.repos{display:grid;gap:8px}
+.repo{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.repo .rn{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.repo .rm{font-size:12px;color:var(--mute);grid-column:1}
+.repo .rd{font-size:13px;color:var(--mute);grid-column:1/-1}
+.repo .ra{display:flex;gap:6px;grid-row:1/3;grid-column:2;align-self:start}
+.repo .ra a,.repo .ra button{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}
+.lock{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}
+.addrepo{display:flex;gap:8px;margin-top:8px}
+.addrepo .f{min-height:40px;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;padding:0 max(4vw,20px)}
+.acts .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts .pri:hover{background:var(--ink);opacity:.9}
+.acts .del{margin-left:auto;color:var(--games)}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:30;transition:.25s;pointer-events:none;box-shadow:var(--lift)}
+.toast.on{opacity:1;translate:-50% 0}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="badge" aria-hidden="true"><small>00</small><b>Nw</b><span class="lvl" style="height:42%"></span></div>
+  <div class="ttl"><h1 id="headline">Noisewater Labs</h1><p class="sub" id="subline"></p></div>
+  <div class="tools-r">
+    <button class="pill" id="syncBtn" title="Fetch the latest public repo info from GitHub"><span class="led" id="led"></span><span id="syncTxt">GitHub</span></button>
+    <a class="pill" id="ghLink" href="https://github.com/DrNoisewater" target="_blank" rel="noopener" aria-label="Open GitHub profile"><svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>DrNoisewater</a>
+    <button class="pill" id="themeBtn" aria-label="Switch theme"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 000 12z" fill="currentColor"/></svg><span id="themeTxt">Auto</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="pipe" id="pipe" aria-label="Projects by stage"></section>
+
+  <section class="ins" aria-label="GitHub activity">
+    <div class="panel"><h2>Recently pushed <small id="feedNote"></small></h2><ul class="feed" id="feed"></ul></div>
+    <div class="panel"><h2>Repos by language <small id="langNote"></small></h2><div class="langs" id="langs" role="list"></div>
+      <div class="foot" id="totals"></div></div>
+  </section>
+  <section class="panel tray" id="tray" hidden aria-label="Repos not on the board"></section>
+
+  <nav class="bar" id="bar" aria-label="Filters">
+    <span id="chips" style="display:contents"></span>
+    <label class="sbox"><span class="sr">Search projects</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input class="search" id="q" type="search" placeholder="Search projects & repos" autocomplete="off"><kbd>/</kbd></label>
+    <label><span class="sr">Arrange by</span><select class="sel" id="sort"><option value="group">By group</option><option value="stage">By stage</option><option value="recent">Recently active</option><option value="name">A–Z</option></select></label>
+    <button class="chip add" id="addBtn">+ New project</button>
+  </nav>
+
+  <section class="sec" id="focusSec" hidden><h2>★ Focus <span class="c" id="focusC"></span></h2><div class="grid" id="focus"></div></section>
+  <div id="table"></div>
+  <p class="note">Stages, next steps and groupings are a starting point — tap any tile to correct them. Your edits stay in this browser; repo dates and languages update from GitHub.</p>
+
+  <footer class="legend" id="legend"></footer>
+  <details class="io"><summary>Back up or move your board</summary>
+    <p style="margin:0 0 6px;color:var(--mute)">Copy this to save your board; paste one in and press Load to restore it.</p>
+    <textarea id="io" spellcheck="false" aria-label="Board data"></textarea>
+    <div class="row"><button class="btn" id="copyBtn">Copy</button><button class="btn" id="loadBtn">Load</button><button class="btn" id="resetBtn">Reset to starting board</button><span id="ioMsg" style="color:var(--mute);font-size:14px"></span>
+    <span class="kb"><kbd>/</kbd> search · <kbd>N</kbd> new · <kbd>Esc</kbd> close</span></div>
+  </details>
+</main>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const GH='DrNoisewater';
+const CATS={desk:{n:'Desktop apps',c:'var(--desk)'},games:{n:'Games',c:'var(--games)'},tools:{n:'Tools & web',c:'var(--tools)'},hw:{n:'Hardware',c:'var(--hw)'},classics:{n:'Unity classics',c:'var(--classics)'}};
+const STAGES=['Idea','Planning','Building','Testing','Shipped'];
+const LEVEL=[14,34,54,76,96];
+const lvlOf=s=>s<0?8:LEVEL[s];
+
+/* Repo facts as of 2026-12-10. Public repos refresh live from the GitHub API; private ones keep these values. */
+const REPOS={
+ 'Dashboard':{lang:'HTML',created:'2026-12-10',pushed:'2026-12-10'},
+ 'Deepfield':{lang:'JavaScript',created:'2026-12-08',pushed:'2026-12-09',pages:1},
+ 'Glimpse':{lang:'C++',created:'2026-11-16',pushed:'2026-12-09'},
+ 'Stagehand':{lang:'JavaScript',created:'2026-10-26',pushed:'2026-12-08'},
+ 'Uptime-Game':{lang:'HTML',created:'2026-12-06',pushed:'2026-12-06',pages:1},
+ 'GhostMotel':{lang:'',created:'2026-12-06',pushed:'2026-12-06'},
+ 'Courier':{lang:'Go',created:'2026-12-03',pushed:'2026-12-03'},
+ 'Atlas':{lang:'Python',created:'2026-12-03',pushed:'2026-12-03'},
+ 'Undertone':{lang:'TypeScript',created:'2026-10-28',pushed:'2026-11-24'},
+ 'Stagehand-Experimental':{lang:'',created:'2026-11-10',pushed:'2026-11-10'},
+ 'Falling-Sand-3D':{lang:'',created:'2026-11-07',pushed:'2026-11-08',priv:1,fork:1},
+ 'Remedy':{lang:'Python',created:'2026-10-14',pushed:'2026-11-03'},
+ 'PizzaSim':{lang:'TypeScript',created:'2026-11-01',pushed:'2026-11-01'},
+ 'Nook':{lang:'C#',created:'2026-10-17',pushed:'2026-10-17'},
+ 'pizza-sim':{lang:'TypeScript',created:'2026-10-14',pushed:'2026-10-14'},
+ 'Thermals':{lang:'C#',created:'2026-10-14',pushed:'2026-10-14'},
+ 'Uplink-2001':{lang:'C',created:'2026-10-04',pushed:'2026-10-13',priv:1},
+ 'Uplink-2027':{lang:'C++',created:'2026-10-13',pushed:'2026-10-13',priv:1},
+ 'DealNight-v1.0.0':{lang:'C#',created:'2026-09-20',pushed:'2026-09-20',desc:'DealNight'},
+ 'GameOfLife':{lang:'ShaderLab',created:'2026-01-19',pushed:'2026-09-19',desc:'GameOfLife'},
+ 'MazeRunner':{lang:'C#',created:'2026-06-12',pushed:'2026-09-13'},
+ 'Haystack':{lang:'',created:'2026-06-12',pushed:'2026-06-12',priv:1,desc:'Indexes locations and searches quickly'},
+ 'Tetris':{lang:'ShaderLab',created:'2026-02-26',pushed:'2026-02-26'},
+ 'UnityWordle':{lang:'ShaderLab',created:'2025-11-25',pushed:'2026-02-03'},
+ 'Sorting':{lang:'ShaderLab',created:'2026-01-25',pushed:'2026-02-03',desc:'Sorting algorithms in Unity 6.3'},
+ 'Chess':{lang:'ShaderLab',created:'2026-01-19',pushed:'2026-02-03',desc:'2D Chess'},
+ 'SandSim':{lang:'ShaderLab',created:'2026-01-20',pushed:'2026-02-03'},
+ 'Sudoku2':{lang:'ShaderLab',created:'2025-11-18',pushed:'2025-11-18'},
+ 'CraftLab_1.20.1':{lang:'',created:'2024-05-18',pushed:'2024-05-18',priv:1}
+};
+
+const SEED=[
+ {id:'stagehand',sym:'Sh',name:'Stagehand',cat:'desk',stage:4,repos:['Stagehand','Stagehand-Experimental'],tag:'Rocksmith song library, stems & practice — Windows',facts:['Waveform previews, safe metadata edits, per-stem volume','Restyle branch in progress (Guitar Hero / Tenacious D grit)','The Lab: 14 oddball pedals'],next:'Rework leveling so venues aren\'t locked behind high levels; make The Lab pedals behave like real pedals',touched:'2026-11-15'},
+ {id:'undertone',sym:'Ut',name:'Undertone',cat:'desk',stage:4,repos:['Undertone'],tag:'Whisper voice dictation — types into the last box you clicked',facts:['First repo on the cloud Claude Code + Actions release flow'],next:'',touched:'2026-12-03'},
+ {id:'glimpse',sym:'Gl',name:'Glimpse',cat:'desk',stage:3,repos:['Glimpse'],tag:'Small local Windows region recorder — native C++20',facts:['Windows.Graphics.Capture + Direct3D 11 + Media Foundation','No FFmpeg, account, telemetry or uploads','v0.3.0 installer on Releases'],next:'',touched:'2026-12-09'},
+ {id:'nook',sym:'Nk',name:'Nook',cat:'desk',stage:4,repos:['Nook'],tag:'Glass edge launcher with a cozy palette',facts:['v1.1 — the continuation of Sliver','Keeps Sliver shortcuts, lists and preferences'],next:'',touched:'2026-10-17'},
+ {id:'remedy',sym:'Rm',name:'Remedy',cat:'desk',stage:2,repos:['Remedy'],tag:'Windows PC optimizer',facts:['Keeps its own teal/green colour','Icon: medical cross with stethoscope'],next:'',touched:'2026-10-13'},
+ {id:'thermals',sym:'Th',name:'Thermals',cat:'desk',stage:2,repos:['Thermals'],tag:'Lightweight HWiNFO replacement with a corner overlay',facts:['Accurate, easy to run, low performance cost'],next:'',touched:'2026-10-13'},
+ {id:'quill',sym:'Ql',name:'Quill',cat:'desk',stage:2,repos:[],tag:'Tray app that silently fixes spelling as you type',facts:['No suggestion popups','Claude-like look'],next:'',touched:'2026-10-22'},
+ {id:'atlas',sym:'At',name:'Atlas',cat:'desk',stage:1,repos:['Atlas'],tag:'Drive indexer + backup-coverage checker for your PC',facts:['Every important file in ~two places','Typo-forgiving search that works with Undertone','Suggests copies you approve'],next:'',touched:'2026-12-03'},
+ {id:'pizza',sym:'Pz',name:'Pizza SIM',cat:'games',stage:3,repos:['PizzaSim','pizza-sim'],tag:'3D pizzeria management sim — browser, itch.io',facts:['Playtesters: Logan Taylor, Ian McQueen','Free / donate, browser-only','Needs a better name'],next:'Pick a new title; polish and balance pass (a little easier, keep it fun)',touched:'2026-10-21'},
+ {id:'boo',sym:'Bb',name:'Boo & Breakfast',cat:'games',stage:2,repos:['GhostMotel'],tag:'Haunted hotel tycoon for ghost guests — Three.js',facts:['Night-by-night pacing','Time controls, tutorial, finances, staff hiring'],next:'',touched:'2026-12-06'},
+ {id:'uptime',sym:'Up',name:'Uptime',cat:'games',stage:2,repos:['Uptime-Game'],tag:'Closet Raspberry Pi to data-center tycoon — Three.js',facts:['Civ-style circuit-board tech tree','Train and release your own AI models','Millennium Prize problems as endgame'],next:'',touched:'2026-12-06'},
+ {id:'universe',sym:'Df',name:'Deepfield',cat:'games',stage:2,repos:['Deepfield'],tag:'Interactive 3D map of the known universe — Three.js + Electron',facts:['Smooth zoom from a planet\'s surface to the edge of the observable universe','Real JWST / Hubble / Roman imagery placed on objects','PC app + companion app planned'],next:'',touched:'2026-12-09'},
+ {id:'dealnight',sym:'Dn',name:'Deal Night',cat:'games',stage:4,repos:['DealNight-v1.0.0'],tag:'Unity game for Windows and Android',facts:['v1.0.0 — first numbered release','Shared rules and tutorial, phone-specific layout'],next:'',touched:'2026-09-20'},
+ {id:'sand3d',sym:'Fs',name:'Falling Sand 3D',cat:'games',stage:2,repos:['Falling-Sand-3D'],tag:'3D falling-sand sandbox',facts:['Private fork of Alphabet-Water/Falling-Sand-3D'],next:'',touched:'2026-11-08'},
+ {id:'uplink',sym:'Ul',name:'Uplink',cat:'games',stage:2,repos:['Uplink-2001','Uplink-2027'],tag:'Two private builds: 2001 (C) and 2027 (C++)',facts:[],next:'',touched:'2026-10-13'},
+ {id:'city',sym:'Cy',name:'City builder',cat:'games',stage:0,repos:[],tag:'"SimCity if it was made in 2035"',facts:['Simple to start, easy to grow over time'],next:'',touched:'2026-12-10'},
+ {id:'craftlab',sym:'Cl',name:'CraftLab',cat:'games',stage:-1,repos:['CraftLab_1.20.1'],tag:'Minecraft 1.20.1 project',facts:['Private repo from May 2024'],next:'',touched:'2024-05-18'},
+ {id:'hq',sym:'Hq',name:'Noisewater HQ',cat:'tools',stage:4,repos:['Dashboard'],tag:'This dashboard — every project as a periodic table',facts:['Single static file, syncs repo info from GitHub'],next:'',touched:'2026-12-10'},
+ {id:'reel',sym:'Re',name:'Reel',cat:'tools',stage:4,repos:[],tag:'Framework for quick promo videos of your apps',facts:['Originally built with ChatGPT'],next:'',touched:'2026-11-06'},
+ {id:'courier',sym:'Co',name:'Courier',cat:'tools',stage:0,repos:['Courier'],tag:'Zero-setup secure file sharing with your coding friend',facts:['No Dropbox / Drive','Files up to ~20 GB','Friend has no Tailscale'],next:'',touched:'2026-12-03'},
+ {id:'homehub',sym:'Hh',name:'Home hub',cat:'tools',stage:0,repos:[],tag:'One dashboard for the homelab and home devices',facts:['Proxmox, Portainer, Arr stack, Jellyfin, Pi-hole','Hue, Kasa, Litter-Robot, TVs'],next:'',touched:'2026-12-03'},
+ {id:'haystack',sym:'Hy',name:'Haystack',cat:'tools',stage:-1,repos:['Haystack'],tag:'Indexes locations and searches quickly',facts:['Earlier take on the indexing idea now in Atlas'],next:'',touched:'2026-06-12'},
+ {id:'steward',sym:'Sw',name:'Steward',cat:'tools',stage:-1,repos:[],tag:'Self-hosted Docker service monitor',facts:['v0.2.0 Portainer edition','Shelved in favour of off-the-shelf tools'],next:'',touched:'2026-11-22'},
+ {id:'mirror',sym:'Mr',name:'Smart mirror',cat:'hw',stage:0,repos:[],tag:'Calendar, weather and reminders on a mirror',facts:['Raspberry Pi Zero 2 W'],next:'',touched:'2026-12-10'},
+ {id:'g7',sym:'G7',name:'LG G7 rebuild',cat:'hw',stage:0,repos:[],tag:'Root and repurpose the old LG G7 ThinQ',facts:['Verizon model, cracked screen'],next:'',touched:'2026-11-13'},
+ {id:'tetris',sym:'Tt',name:'Tetris',cat:'classics',stage:4,repos:['Tetris'],tag:'Falling-block puzzler in Unity',facts:[],next:'',touched:'2026-02-26'},
+ {id:'chess',sym:'Ch',name:'Chess',cat:'classics',stage:4,repos:['Chess'],tag:'2D chess in Unity',facts:[],next:'',touched:'2026-02-03'},
+ {id:'wordle',sym:'Wd',name:'Unity Wordle',cat:'classics',stage:4,repos:['UnityWordle'],tag:'Five-letter word game in Unity',facts:[],next:'',touched:'2026-02-03'},
+ {id:'sudoku',sym:'Su',name:'Sudoku',cat:'classics',stage:4,repos:['Sudoku2'],tag:'Sudoku in Unity',facts:[],next:'',touched:'2025-11-18'},
+ {id:'sorting',sym:'So',name:'Sorting',cat:'classics',stage:4,repos:['Sorting'],tag:'Sorting algorithms visualised in Unity 6.3',facts:[],next:'',touched:'2026-02-03'},
+ {id:'sandsim',sym:'Ss',name:'SandSim',cat:'classics',stage:4,repos:['SandSim'],tag:'2D falling-sand simulation in Unity',facts:[],next:'',touched:'2026-02-03'},
+ {id:'life',sym:'Gm',name:'Game of Life',cat:'classics',stage:4,repos:['GameOfLife'],tag:'Conway\'s Game of Life in Unity',facts:[],next:'',touched:'2026-09-19'},
+ {id:'maze',sym:'Mz',name:'MazeRunner',cat:'classics',stage:4,repos:['MazeRunner'],tag:'Maze game in Unity',facts:[],next:'',touched:'2026-09-13'}
+];
+const SEED_PINS=['stagehand','universe','uptime','boo'];
+
+const KEY='nw-hq-v2',OLD='nw-hq-v1',GHKEY='nw-gh-v1',THEME='nw-theme';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- board load + migration ---------- */
+function fresh(){return{v:2,items:clone(SEED),pins:[...SEED_PINS]}}
+function migrate(b){
+  if(!b||!Array.isArray(b.items))return null;
+  b.pins=Array.isArray(b.pins)?b.pins:[];
+  const old=!(b.v>=2);
+  for(const p of b.items){if(!Array.isArray(p.repos)){const s=SEED.find(x=>x.id===p.id);p.repos=s?[...s.repos]:[]}if(!Array.isArray(p.facts))p.facts=[]}
+  if(old){for(const s of SEED)if(!b.items.some(x=>x.id===s.id))b.items.push(clone(s));b.v=2}
+  return b;
+}
+let board=migrate(ls.get(KEY))||migrate(ls.get(OLD))||fresh();
+const save=()=>ls.set(KEY,board);
+save();
+
+/* ---------- GitHub data ---------- */
+let gh=ls.get(GHKEY);              // {at, repos:{name:{...}}}
+let syncState='idle';
+const repoMap=()=>{const m={};for(const [k,v] of Object.entries(REPOS))m[k.toLowerCase()]={name:k,...v};if(gh&&gh.repos)for(const [k,v] of Object.entries(gh.repos))m[k.toLowerCase()]={...(m[k.toLowerCase()]||{}),...v};return m};
+let RM=repoMap();
+const repo=n=>RM[String(n).toLowerCase()];
+async function sync(force){
+  if(!force&&gh&&Date.now()-gh.at<15*60e3){syncState='ok';paintSync();return}
+  syncState='busy';paintSync();
+  try{
+    const r=await fetch(`https://api.github.com/users/${GH}/repos?per_page=100&sort=pushed&type=owner`,{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)throw new Error(r.status===403?'rate':'http');
+    const list=await r.json(),repos={};
+    for(const x of list)repos[x.name]={name:x.name,lang:x.language||'',desc:x.description||'',pushed:(x.pushed_at||'').slice(0,10),pushedAt:x.pushed_at,created:(x.created_at||'').slice(0,10),stars:x.stargazers_count,pages:x.has_pages?1:0,home:x.homepage||'',priv:x.private?1:0,fork:x.fork?1:0,url:x.html_url,live:1};
+    gh={at:Date.now(),repos};ls.set(GHKEY,gh);RM=repoMap();syncState='ok';
+    render();if(force)toast(`Synced ${list.length} public repos`);
+  }catch(e){syncState=e.message==='rate'?'rate':'bad';paintSync();if(force)toast(syncState==='rate'?'GitHub rate limit hit — try again in a bit':'Couldn\'t reach GitHub — showing saved repo info')}
+}
+function paintSync(){
+  const led=$('led'),t=$('syncTxt');
+  led.className='led '+({ok:'ok',busy:'busy',bad:'bad',rate:'bad'}[syncState]||'');
+  t.textContent=syncState==='busy'?'Syncing…':syncState==='ok'&&gh?`Synced ${agoTs(gh.at)}`:syncState==='rate'?'Rate limited':syncState==='bad'?'Offline · saved data':'GitHub';
+}
+
+/* ---------- helpers ---------- */
+const stageName=s=>s<0?'Shelved':STAGES[s];
+const langName=l=>l==='ShaderLab'?'Unity':l||'';
+const days=d=>Math.round((Date.now()-new Date(d+'T12:00:00'))/864e5);
+const ago=d=>{if(!d)return'';const n=days(d);return n<=0?'today':n===1?'yesterday':n<14?n+'d ago':n<60?Math.round(n/7)+'w ago':n<365?Math.round(n/30)+'mo ago':Math.round(n/365)+'y ago'};
+const agoTs=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':Math.round(m/60)+'h ago'};
+const lastOf=p=>[p.touched,...(p.repos||[]).map(n=>repo(n)?.pushed)].filter(Boolean).sort().pop()||'';
+const langOf=p=>{for(const n of p.repos||[]){const l=langName(repo(n)?.lang);if(l)return l}return''};
+const pagesOf=p=>{for(const n of p.repos||[]){const r=repo(n);if(!r)continue;if(r.home)return r.home;if(r.pages)return`https://${GH.toLowerCase()}.github.io/${r.name}/`}return''};
+const catC=k=>(CATS[k]||CATS.tools).c;
+const numOf=p=>board.items.indexOf(p)+1;
+const pad=n=>String(n).padStart(2,'0');
+
+/* ---------- filters ---------- */
+let fCat='all',fStage=null,q='',sortBy=ls.get('nw-sort')||'group';
+
+/* ---------- render ---------- */
+function tile(p,k){
+  const pin=board.pins.includes(p.id),lv=lvlOf(p.stage),live=pagesOf(p),lang=langOf(p),last=lastOf(p);
+  const pips=STAGES.map((_,s)=>`<i class="${p.stage>=s?'on':''}"></i>`).join('');
+  const bubbles=p.stage===2||p.stage===3?'<span class="bub" style="left:14%"></span><span class="bub"></span><span class="bub"></span><span class="bub"></span>':'';
+  return `<button class="tile${p.stage<0?' shelved':''}" style="--c:${catC(p.cat)};--i:${k}" data-id="${esc(p.id)}" aria-label="${esc(p.name)}: ${stageName(p.stage)}${lang?', '+esc(lang):''}${last?', active '+ago(last):''}">
+  <span class="cap"></span><span class="lvl" data-h="${lv}"></span>${bubbles}
+  <span class="num"><span>${pad(numOf(p))}</span>${pin?'<span class="star" aria-hidden="true">★</span>':`<span class="pips" aria-hidden="true">${p.stage<0?'':pips}</span>`}</span>
+  <span class="sym">${esc(p.sym)}</span>
+  <span class="nm">${esc(p.name)}</span>
+  <span class="st"><span>${stageName(p.stage)}</span>${last?`<span class="sep">·</span><span>${ago(last)}</span>`:''}</span>
+  <span class="st" style="margin-top:3px"><span class="lng">${esc(lang||(p.repos.length?'':'no repo'))}</span><span class="flags" style="margin-left:auto">${live?'<span class="flag live">Live</span>':''}${p.repos.length>1?`<span class="flag">${p.repos.length} repos</span>`:''}</span></span>
+  </button>`;
+}
+const matches=p=>{if(fCat!=='all'&&p.cat!==fCat)return false;if(fStage!==null&&p.stage!==fStage)return false;
+  if(!q)return true;const hay=[p.name,p.sym,p.tag,p.next,p.notes,...(p.repos||[]),langOf(p),...(p.facts||[])].join(' ').toLowerCase();return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w))};
+const byStage=(a,b)=>(b.stage<0?-9:b.stage)-(a.stage<0?-9:a.stage)||lastOf(b).localeCompare(lastOf(a));
+function render(){
+  const items=board.items;
+  const cnt=s=>items.filter(p=>p.stage===s).length;
+  const live=items.filter(p=>p.stage>=1&&p.stage<=3).length;
+  const all=Object.values(RM).filter(r=>r.name);
+  const newest=all.map(r=>r.pushed).filter(Boolean).sort().pop();
+  $('headline').innerHTML=`${items.length} elements, <em>${live} in motion</em>`;
+  $('subline').textContent=`Noisewater Labs · ${all.length} repos on GitHub · ${cnt(4)} shipped · ${cnt(0)} ideas waiting${newest?' · last push '+ago(newest):''}`;
+
+  // pipeline
+  const max=Math.max(1,...[0,1,2,3,4,-1].map(cnt));
+  $('pipe').innerHTML=[0,1,2,3,4,-1].map(s=>{const k=cnt(s);return `<button class="stg${s<0?' sh':''}" data-s="${s}" aria-pressed="${fStage===s}"><span class="lvl" data-h="${Math.max(6,k/max*82)}"></span><div class="k">${s<0?'—':pad(s+1)}</div><div class="n">${k}</div><div class="l"><span>${stageName(s)}</span></div></button>`}).join('');
+
+  // feed
+  const owner=n=>items.find(p=>(p.repos||[]).some(r=>r.toLowerCase()===n.toLowerCase()));
+  const recent=all.filter(r=>r.pushed).sort((a,b)=>(b.pushedAt||b.pushed).localeCompare(a.pushedAt||a.pushed)).slice(0,9);
+  $('feed').innerHTML=recent.map(r=>{const p=owner(r.name);return `<li><button data-open="${esc(p?p.id:'')}" data-repo="${esc(r.name)}"><span class="mini" style="--c:${p?catC(p.cat):'var(--shelf)'}">${esc(p?p.sym:'?')}</span><span><div class="t">${esc(r.name)}</div><div class="s">${esc(p?p.name:'Not on the board')}${r.lang?' · '+esc(langName(r.lang)):''}</div></span><span class="a">${days(r.pushed)<=3?'<span class="fresh" aria-hidden="true"></span>':''}${ago(r.pushed)}</span></button></li>`}).join('');
+  $('feedNote').textContent=gh?'from GitHub':'saved snapshot';
+
+  // languages
+  const L={};for(const r of all){const l=langName(r.lang)||'Other';L[l]=(L[l]||0)+1}
+  const lang=Object.entries(L).sort((a,b)=>(a[0]==='Other')-(b[0]==='Other')||b[1]-a[1]);
+  const lmax=Math.max(...lang.map(x=>x[1]));
+  $('langs').innerHTML=lang.map(([n,v])=>`<div class="lr" role="listitem" title="${esc(n)}: ${v} repo${v>1?'s':''}"><span>${esc(n)}</span><span class="bar" data-w="${v/lmax*100}" style="width:0"></span><span class="v">${v}</span></div>`).join('');
+  $('langNote').textContent=`${all.length} repos`;
+  const priv=all.filter(r=>r.priv).length,pages=all.filter(r=>r.pages).length,month=all.filter(r=>r.pushed&&days(r.pushed)<=30).length;
+  $('totals').innerHTML=`<span><b>${month}</b>pushed in 30 days</span><span><b>${pages}</b>live on Pages</span><span><b>${priv}</b>private</span>`;
+
+  // unlinked repos
+  const linked=new Set(items.flatMap(p=>(p.repos||[]).map(r=>r.toLowerCase())));
+  const loose=all.filter(r=>!linked.has(r.name.toLowerCase()));
+  $('tray').hidden=!loose.length;
+  $('tray').innerHTML=loose.length?`<span class="kicker">New on GitHub</span>`+loose.map(r=>`<button class="chip" data-adopt="${esc(r.name)}">+ ${esc(r.name)}${r.lang?` <span class="c">${esc(langName(r.lang))}</span>`:''}</button>`).join('')+`<span style="font-size:13px;color:var(--mute)">Not on the board yet — tap to add one</span>`:'';
+
+  // chips
+  $('chips').innerHTML=`<button class="chip" data-c="all" aria-pressed="${fCat==='all'}">All <span class="c">${items.length}</span></button>`+
+    Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${fCat===k}"><span class="dot" style="background:${v.c}"></span><span class="nm2">${v.n}</span> <span class="c">${items.filter(p=>p.cat===k).length}</span></button>`).join('');
+  $('sort').value=sortBy;
+
+  // table
+  const vis=items.filter(matches);
+  let html='',k=0;
+  const grid=(title,list,c)=>`<section class="sec"><h2>${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(title)} <span class="c">${list.length}</span></h2><div class="grid">${list.map(p=>tile(p,k++)).join('')}</div></section>`;
+  if(!vis.length)html=`<div class="sec"><p class="empty">No projects match. <button class="btn" id="clearF" style="margin-left:8px">Clear filters</button></p></div>`;
+  else if(sortBy==='group'){for(const [ck,cv] of Object.entries(CATS)){const l=vis.filter(p=>p.cat===ck).sort(byStage);if(l.length)html+=grid(cv.n,l,cv.c)}const o=vis.filter(p=>!CATS[p.cat]);if(o.length)html+=grid('Other',o)}
+  else if(sortBy==='stage'){for(const s of [3,2,1,0,4,-1]){const l=vis.filter(p=>p.stage===s).sort((a,b)=>lastOf(b).localeCompare(lastOf(a)));if(l.length)html+=grid(stageName(s),l)}}
+  else{const l=[...vis].sort(sortBy==='recent'?(a,b)=>lastOf(b).localeCompare(lastOf(a)):(a,b)=>a.name.localeCompare(b.name));html=grid(sortBy==='recent'?'Recently active':'A–Z',l)}
+  $('table').innerHTML=html;
+
+  const pins=items.filter(p=>board.pins.includes(p.id));
+  $('focusSec').hidden=!pins.length||fStage!==null||!!q||fCat!=='all';
+  $('focusC').textContent=pins.length;
+  $('focus').innerHTML=pins.map((p,i)=>tile(p,i)).join('');
+
+  $('legend').innerHTML=[0,1,2,3,4].map(s=>`<span><svg width="14" height="18" aria-hidden="true"><rect x=".5" y=".5" width="13" height="17" rx="3" fill="none" stroke="currentColor"/><rect x="1" y="${17-LEVEL[s]*.16}" width="12" height="${LEVEL[s]*.16}" rx="1" fill="currentColor" opacity=".45"/></svg>${STAGES[s]}</span>`).join('')+'<span>Water level = stage</span><span>★ = focus</span><span><span class="flag live" style="--c:var(--tools)">Live</span> = on GitHub Pages</span>';
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')}));
+  $('io').value=JSON.stringify(board);
+  paintSync();
+}
+
+/* ---------- detail sheet ---------- */
+const scrim=$('scrim'),sheet=$('sheet');let lastFocus=null;
+function open(id,preset){
+  const isNew=!id;
+  const p=isNew?{id:'p'+Date.now(),sym:'',name:'',cat:'tools',stage:0,repos:[],tag:'',facts:[],next:'',link:'',notes:'',touched:today(),...preset}:board.items.find(x=>x.id===id);
+  if(!p)return;
+  const d=clone(p);
+  const draw=()=>{
+    sheet.style.setProperty('--c',d.stage<0?'var(--shelf)':catC(d.cat));
+    const live=pagesOf(d),last=lastOf(d);
+    sheet.innerHTML=`<div class="hero"><button class="xbtn" id="cx" aria-label="Close"><svg class="ico" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="row1"><div class="big"><small>${isNew?'—':pad(numOf(p))}</small><span class="lvl" style="height:${lvlOf(d.stage)}%"></span><b>${esc(d.sym||'?')}</b></div>
+    <div><div class="kicker">${esc((CATS[d.cat]||CATS.tools).n)} · ${stageName(d.stage)}${last?' · active '+ago(last):''}</div><h2 id="dTitle">${esc(d.name||'New project')}</h2><p class="tag">${esc(d.tag)}</p>
+    ${live?`<a class="btn" style="margin-top:10px;min-height:36px" href="${esc(live)}" target="_blank" rel="noopener"><span class="fresh"></span>Open live site ↗</a>`:''}</div></div></div>
+    <div class="body">
+    ${isNew?`<div class="two"><div><label class="lbl" for="iName">Name</label><input class="f" id="iName" value="${esc(d.name)}"></div>
+      <div><label class="lbl" for="iSym">Symbol (1–2 letters)</label><input class="f" id="iSym" maxlength="2" value="${esc(d.sym)}"></div></div>
+      <label class="lbl" for="iTag">One-liner</label><input class="f" id="iTag" value="${esc(d.tag)}">
+      <label class="lbl" for="iCat">Group</label><select class="f" id="iCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${d.cat===k?' selected':''}>${v.n}</option>`).join('')}</select>`
+    :(d.facts.length?`<ul class="facts">${d.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'')}
+    <span class="lbl">Stage</span><div class="seg" id="seg">${[0,1,2,3,4,-1].map(s=>`<button data-s="${s}" aria-pressed="${d.stage===s}"><span class="lvl" style="height:${lvlOf(s)}%"></span><span>${stageName(s)}</span></button>`).join('')}</div>
+    <label class="lbl" for="iNext">Next up</label><textarea class="f" id="iNext" placeholder="What's the next thing to do?">${esc(d.next)}</textarea>
+    <span class="lbl"><span>Repos</span><span style="text-transform:none;letter-spacing:0;font-weight:500">${d.repos.length||'none'}</span></span>
+    <div class="repos">${d.repos.map(n=>{const r=repo(n)||{name:n};return `<div class="repo"><div class="rn">${esc(r.name||n)}${r.priv?'<span class="lock">Private</span>':''}${r.fork?'<span class="lock">Fork</span>':''}</div>
+      <div class="rm">${[langName(r.lang),r.pushed?'pushed '+ago(r.pushed):'',r.stars?'★ '+r.stars:''].filter(Boolean).map(esc).join(' · ')||'Not found on GitHub yet'}</div>
+      ${r.desc&&r.desc!==r.name?`<div class="rd">${esc(r.desc)}</div>`:''}
+      <div class="ra"><a class="btn" href="https://github.com/${GH}/${encodeURIComponent(r.name||n)}" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" data-unlink="${esc(n)}" aria-label="Unlink ${esc(n)}">✕</button></div></div>`}).join('')}</div>
+    <div class="addrepo"><input class="f" id="iRepo" list="repoList" placeholder="Link a repo by name" autocomplete="off"><button class="btn" id="linkBtn">Link</button></div>
+    <datalist id="repoList">${Object.values(RM).filter(r=>r.name&&!d.repos.includes(r.name)).map(r=>`<option value="${esc(r.name)}">`).join('')}</datalist>
+    <div class="two"><div><label class="lbl" for="iLink">Other link (itch.io, store…)</label><input class="f" id="iLink" type="url" placeholder="https://" value="${esc(d.link||'')}">
+    ${d.link&&/^https?:\/\//.test(d.link)?`<p class="hint"><a href="${esc(d.link)}" target="_blank" rel="noopener" style="color:var(--desk);overflow-wrap:anywhere">${esc(d.link)}</a></p>`:''}</div>
+    ${isNew?'':`<div><label class="lbl" for="iCat">Group</label><select class="f" id="iCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${d.cat===k?' selected':''}>${v.n}</option>`).join('')}</select></div>`}</div>
+    <label class="lbl" for="iNotes">Notes</label><textarea class="f" id="iNotes">${esc(d.notes||'')}</textarea>
+    </div>
+    <div class="acts"><button class="btn pri" id="sv">Save</button><button class="btn" id="pin">${board.pins.includes(d.id)?'★ Unpin':'☆ Pin to Focus'}</button>${isNew?'':'<button class="btn del" id="rm">Remove</button>'}</div>`;
+    const grab=()=>{for(const [k,el] of [['name','iName'],['sym','iSym'],['tag','iTag'],['cat','iCat'],['next','iNext'],['link','iLink'],['notes','iNotes']]){const e=$(el);if(e)d[k]=e.value.trim()}};
+    const keep=fn=>()=>{grab();const y=sheet.scrollTop;fn();draw();sheet.scrollTop=y};
+    sheet.querySelectorAll('#seg button').forEach(b=>b.onclick=keep(()=>{d.stage=+b.dataset.s}));
+    $('iCat').onchange=keep(()=>{});
+    sheet.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=keep(()=>{d.repos=d.repos.filter(x=>x!==b.dataset.unlink)}));
+    const link=keep(()=>{const v=$('iRepo').value.trim().replace(/^https?:\/\/github\.com\/[^/]+\//i,'').replace(/\/.*$/,'');if(!v)return;const r=repo(v);const n=r?r.name:v;if(!d.repos.includes(n))d.repos.push(n)});
+    $('linkBtn').onclick=link;$('iRepo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();link()}};
+    $('cx').onclick=close;
+    $('pin').onclick=()=>{grab();const i=board.pins.indexOf(d.id);i<0?board.pins.push(d.id):board.pins.splice(i,1);commit(i<0?'Pinned to Focus':'Unpinned')};
+    $('sv').onclick=()=>{grab();commit('Saved')};
+    const rm=$('rm');if(rm)rm.onclick=()=>{if(rm.dataset.sure){board.items=board.items.filter(x=>x.id!==d.id);board.pins=board.pins.filter(x=>x!==d.id);save();close();render();toast(`Removed ${d.name}`)}else{rm.dataset.sure=1;rm.textContent='Tap again to remove'}};
+  };
+  const commit=msg=>{
+    if(!d.name){const n=$('iName');if(n){n.focus();n.placeholder='Give it a name'}return}
+    if(!d.sym)d.sym=d.name.replace(/[^A-Za-z0-9]/g,'').slice(0,2);
+    d.sym=d.sym.charAt(0).toUpperCase()+d.sym.slice(1).toLowerCase();
+    if(JSON.stringify({...d,touched:0})!==JSON.stringify({...p,touched:0}))d.touched=today();
+    const i=board.items.findIndex(x=>x.id===d.id);i<0?board.items.push(d):board.items[i]=d;
+    save();close();render();toast(msg);
+  };
+  lastFocus=document.activeElement;
+  draw();scrim.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;
+  setTimeout(()=>(isNew?$('iName'):$('cx'))?.focus(),30);
+}
+function close(){if(!scrim.classList.contains('on'))return;scrim.classList.remove('on');document.body.style.overflow='';lastFocus?.focus?.()}
+
+/* ---------- events ---------- */
+scrim.addEventListener('click',e=>{if(e.target===scrim)close()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){close();return}
+  if(scrim.classList.contains('on')){if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button,input,textarea,select,a[href]')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}return}
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();$('q').focus()}
+  else if(e.key==='n'||e.key==='N'){e.preventDefault();open(null)}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(t){open(t.dataset.id);return}
+  const s=e.target.closest('.stg');if(s){const v=+s.dataset.s;fStage=fStage===v?null:v;render();$('bar').scrollIntoView({block:'start'});return}
+  const ch=e.target.closest('.chip[data-c]');if(ch){fCat=ch.dataset.c;render();return}
+  const fo=e.target.closest('[data-open]');if(fo){if(fo.dataset.open)open(fo.dataset.open);else adopt(fo.dataset.repo);return}
+  const ad=e.target.closest('[data-adopt]');if(ad){adopt(ad.dataset.adopt);return}
+  if(e.target.id==='clearF'){fCat='all';fStage=null;q='';$('q').value='';render()}
+});
+function adopt(n){const r=repo(n)||{name:n};const nm=r.name.replace(/[-_]v?\d[\d.]*$/,'').replace(/[-_]/g,' ');open(null,{name:nm,repos:[r.name],tag:r.desc&&r.desc!==r.name?r.desc:'',stage:2,cat:/HTML|JavaScript|TypeScript|Go|Python/.test(r.lang)?'tools':'desk'})}
+$('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';q='';render();e.target.blur()}});
+$('sort').onchange=e=>{sortBy=e.target.value;ls.set('nw-sort',sortBy);render()};
+$('addBtn').onclick=()=>open(null);
+$('syncBtn').onclick=()=>sync(true);
+
+/* theme */
+const themes=['auto','light','dark'];let theme=ls.get(THEME)||'auto';
+const paintTheme=()=>{if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;$('themeTxt').textContent=theme[0].toUpperCase()+theme.slice(1)};
+$('themeBtn').onclick=()=>{theme=themes[(themes.indexOf(theme)+1)%3];ls.set(THEME,theme);paintTheme()};
+paintTheme();
+
+/* toast + backup */
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const msg=t=>{$('ioMsg').textContent=t;setTimeout(()=>$('ioMsg').textContent='',2500)};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(board));msg('Copied')}catch(e){$('io').select();msg('Selected — copy it from the box')}};
+$('loadBtn').onclick=()=>{try{const b=migrate(JSON.parse($('io').value));if(!b)throw 0;board=b;save();render();msg('Loaded')}catch(e){msg('That doesn\'t look like a board')}};
+$('resetBtn').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){board=fresh();save();render();b.dataset.sure='';b.textContent='Reset to starting board';msg('Reset')}else{b.dataset.sure=1;b.textContent='Tap again to reset'}};
+
+render();
+sync(false);
+}
+</script>
+</body>
+</html>
