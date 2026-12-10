@@ -49,9 +49,23 @@ The job also moves a project's stage forward on its own: a 1.0+ release → Ship
 
 Because this repo is public, `data.json` is public too. Private repos appear with their name, language, dates, release tag and build status, but without their description or commit messages (`PRIVATE: basic` in the workflow). Set it to `hide` to leave private repos out, or `full` to include everything.
 
+## Sync across devices
+
+Tap the **cloud pill** in the header to connect. You'll need a fine-grained GitHub token with access to only the Dashboard repo and **Contents: Read and write**. Paste it once on each device; it's stored only in that browser.
+
+- The board (stages, next steps, notes, pins, screenshots) is saved as `board.json` on the `board-data` branch. Edits go there a couple of seconds after you save, without touching `main` or redeploying the site.
+- Pasted screenshots are uploaded to `shots/` on the same branch.
+- When two devices change the same project, the newer change wins. Removed projects stay removed.
+- Devices without a token still show the synced board (read-only) while the repo is public.
+- Because this repo is public, the synced board is public too. To keep it private, create a private repo, give the token access to it, and enter it under **Use a different repo or branch**.
+
+## Install as an app
+
+The site can be installed: tap **Install app** in the header, or use your browser's *Add to Home screen*. It opens full screen with its own icon and still works offline, showing the last board and GitHub data it loaded (`sw.js`, `manifest.webmanifest`, `icons/`).
+
 ## Data
 
-- Edits are saved in the browser's `localStorage` under `nw-hq-v2`, so each browser or device keeps its own copy. A board saved by the old version (`nw-hq-v1`) is carried over, with the new projects added.
+- Edits are saved in the browser's `localStorage` under `nw-hq-v2`, and synced to the repo once a device is connected (see above). A board saved by the old version (`nw-hq-v1`) is carried over, with the new projects added.
 - **Back up or move your board** (at the bottom) copies the board as JSON to paste into another device
 - The starting board is the `SEED` array in `index.html`. Edit it to change what a fresh browser or "Reset to starting board" loads.
 

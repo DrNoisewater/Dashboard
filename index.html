@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Noisewater Labs HQ</title>
 <meta name="description" content="Noisewater Labs HQ — every project and GitHub repo, laid out like a periodic table. Each tile fills with water to show its stage.">
-<meta name="theme-color" content="#0e1412">
+<meta name="theme-color" content="#0b100e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Noisewater HQ">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316201c'/%3E%3Crect y='38' width='64' height='26' rx='0' fill='%23e3b23c' opacity='.35'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e3b23c'%3ENw%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +68,8 @@ button{cursor:pointer}
 .badge b{font:700 32px/1 var(--disp);position:relative;z-index:1;letter-spacing:-.02em}
 .badge small{position:absolute;left:8px;top:6px;font:600 10px/1 var(--mono);color:#e3b23caa;z-index:1}
 .badge .lvl{--c:var(--gold)}
-.ttl{flex:1}
+.ttl{flex:1 1 440px}
+.top{flex-wrap:wrap}
 h1{font-size:clamp(26px,4.2vw,44px);line-height:1.04;margin:0;letter-spacing:-.025em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--gold-ink)}
 .sub{color:var(--mute);margin:6px 0 0;font-size:15px}
@@ -267,6 +273,18 @@ a.bdg:hover{border-color:var(--line2)}
 .auto button{border:0;background:none;color:var(--desk);text-decoration:underline;padding:0;font-size:12px}
 .feed .s .msg{color:var(--ink);opacity:.8}
 
+/* ---------- sync settings ---------- */
+.cl{padding:22px max(4vw,20px) 4px}
+.cl h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.cl p{margin:8px 0;color:var(--mute);font-size:14px}
+.cl ol{margin:10px 0;padding-left:20px;font-size:14px;display:grid;gap:8px}
+.cl ol li::marker{color:var(--gold-ink);font-weight:700}
+.cl a{color:var(--desk)}
+.cl .stat{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;margin-top:12px}
+.cl .warn{border-color:#e3b23c66;background:#e3b23c14;color:var(--ink)}
+.cl details{margin-top:12px;font-size:14px}.cl summary{cursor:pointer;color:var(--mute);min-height:36px;display:flex;align-items:center}
+.cl code{font:12px var(--mono);background:var(--card2);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+
 /* ---------- preview ---------- */
 .pv{padding:16px max(4vw,20px) 0}
 .pvbar{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
@@ -306,6 +324,8 @@ a.bdg:hover{border-color:var(--line2)}
   <div class="ttl"><h1 id="headline">Noisewater Labs</h1><p class="sub" id="subline"></p></div>
   <div class="tools-r">
     <button class="pill" id="syncBtn" title="Fetch the latest public repo info from GitHub"><span class="led" id="led"></span><span id="syncTxt">GitHub</span></button>
+    <button class="pill" id="cloudBtn" title="Sync your board across devices"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 12.5h7a3 3 0 00.4-6A4 4 0 004.2 7a2.8 2.8 0 00.3 5.5z"/></svg><span id="cloudTxt">This device only</span></button>
+    <button class="pill" id="installBtn" hidden><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13.5h10"/></svg>Install app</button>
     <a class="pill" id="ghLink" href="https://github.com/DrNoisewater" target="_blank" rel="noopener" aria-label="Open GitHub profile"><svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>DrNoisewater</a>
     <button class="pill" id="themeBtn" aria-label="Switch theme"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 000 12z" fill="currentColor"/></svg><span id="themeTxt">Auto</span></button>
   </div>
@@ -431,10 +451,10 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 
 /* ---------- board load + migration ---------- */
-function fresh(){return{v:2,items:clone(SEED),pins:[...SEED_PINS]}}
+function fresh(){return{v:2,items:clone(SEED),pins:[...SEED_PINS],gone:{}}}
 function migrate(b){
   if(!b||!Array.isArray(b.items))return null;
-  b.pins=Array.isArray(b.pins)?b.pins:[];
+  b.pins=Array.isArray(b.pins)?b.pins:[];b.gone=b.gone&&typeof b.gone==='object'?b.gone:{};
   const old=!(b.v>=2);
   for(const p of b.items){if(!Array.isArray(p.repos)){const s=SEED.find(x=>x.id===p.id);p.repos=s?[...s.repos]:[]}if(!Array.isArray(p.facts))p.facts=[]}
   if(old){for(const s of SEED)if(!b.items.some(x=>x.id===s.id))b.items.push(clone(s));b.v=2}
@@ -650,17 +670,17 @@ function open(id,preset){
     const link=keep(()=>{const v=$('iRepo').value.trim().replace(/^https?:\/\/github\.com\/[^/]+\//i,'').replace(/\/.*$/,'');if(!v)return;const r=repo(v);const n=r?r.name:v;if(!d.repos.includes(n))d.repos.push(n)});
     $('linkBtn').onclick=link;$('iRepo').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();link()}};
     $('cx').onclick=close;
-    $('pin').onclick=()=>{grab();const i=board.pins.indexOf(d.id);i<0?board.pins.push(d.id):board.pins.splice(i,1);commit(i<0?'Pinned to Focus':'Unpinned')};
+    $('pin').onclick=()=>{grab();const i=board.pins.indexOf(d.id);i<0?board.pins.push(d.id):board.pins.splice(i,1);board.pinsU=Date.now();markChanged();commit(i<0?'Pinned to Focus':'Unpinned')};
     $('sv').onclick=()=>{grab();commit('Saved')};
-    const rm=$('rm');if(rm)rm.onclick=()=>{if(rm.dataset.sure){board.items=board.items.filter(x=>x.id!==d.id);board.pins=board.pins.filter(x=>x!==d.id);save();close();render();toast(`Removed ${d.name}`)}else{rm.dataset.sure=1;rm.textContent='Tap again to remove'}};
+    const rm=$('rm');if(rm)rm.onclick=()=>{if(rm.dataset.sure){board.items=board.items.filter(x=>x.id!==d.id);board.pins=board.pins.filter(x=>x!==d.id);(board.gone||={})[d.id]=Date.now();board.pinsU=Date.now();markChanged();close();render();toast(`Removed ${d.name}`)}else{rm.dataset.sure=1;rm.textContent='Tap again to remove'}};
   };
   const commit=msg=>{
     if(!d.name){const n=$('iName');if(n){n.focus();n.placeholder='Give it a name'}return}
     if(!d.sym)d.sym=d.name.replace(/[^A-Za-z0-9]/g,'').slice(0,2);
     d.sym=d.sym.charAt(0).toUpperCase()+d.sym.slice(1).toLowerCase();
-    if(JSON.stringify({...d,touched:0})!==JSON.stringify({...p,touched:0}))d.touched=today();
+    if(JSON.stringify({...d,touched:0,u:0})!==JSON.stringify({...p,touched:0,u:0})){d.touched=today();d.u=Date.now()}
     const i=board.items.findIndex(x=>x.id===d.id);i<0?board.items.push(d):board.items[i]=d;
-    save();close();render();toast(msg);
+    markChanged();close();render();toast(msg);
   };
   lastFocus=document.activeElement;
   draw();scrim.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;
@@ -681,7 +701,7 @@ function preview(d,stored){
   const live=pagesOf(d);let tab=live?'live':'shots',idx=0,repoShots=[];
   if(!Array.isArray(d.shots))d.shots=[];
   const all=()=>[...repoShots.map(src=>({src})),...d.shots.map(src=>({src,own:1}))];
-  const persist=()=>{if(!stored)return true;stored.shots=[...d.shots];if(save())return true;d.shots.pop();stored.shots=[...d.shots];save();toast('Browser storage is full — remove a screenshot or two first');return false};
+  const persist=()=>{if(!stored)return true;stored.shots=[...d.shots];stored.u=Date.now();if(save()){markChanged();return true}d.shots.pop();stored.shots=[...d.shots];save();toast('Browser storage is full — remove a screenshot or two first');return false};
   pvAdd=async files=>{const imgs=[...files].filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;
     for(const f of imgs){if(d.shots.length>=SHOTS_MAX){toast(`Up to ${SHOTS_MAX} screenshots per project`);break}
       try{d.shots.push(await shrink(f));if(!persist())break}catch(e){toast('Couldn\'t read that image')}}
@@ -747,12 +767,150 @@ paintTheme();
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 const msg=t=>{$('ioMsg').textContent=t;setTimeout(()=>$('ioMsg').textContent='',2500)};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(board));msg('Copied')}catch(e){$('io').select();msg('Selected — copy it from the box')}};
-$('loadBtn').onclick=()=>{try{const b=migrate(JSON.parse($('io').value));if(!b)throw 0;board=b;save();render();msg('Loaded')}catch(e){msg('That doesn\'t look like a board')}};
-$('resetBtn').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){board=fresh();save();render();b.dataset.sure='';b.textContent='Reset to starting board';msg('Reset')}else{b.dataset.sure=1;b.textContent='Tap again to reset'}};
+$('loadBtn').onclick=()=>{try{const b=migrate(JSON.parse($('io').value));if(!b)throw 0;replaceBoard(b);render();msg('Loaded')}catch(e){msg('That doesn\'t look like a board')}};
+$('resetBtn').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){replaceBoard(fresh());render();b.dataset.sure='';b.textContent='Reset to starting board';msg('Reset')}else{b.dataset.sure=1;b.textContent='Tap again to reset'}};
+
+/* ---------- board sync through GitHub ----------
+   The board (stages, notes, pins, screenshots) is saved as board.json on its own branch of a repo,
+   so main and the Pages site aren't touched on every edit. Each project carries the time it was last
+   changed (u); when two devices disagree, the newer change wins. Removed projects leave a marker in
+   board.gone so they don't come back. Reading needs no token while the repo is public; saving needs one. */
+const CFG='nw-sync',FILE='board.json';
+let cfg=ls.get(CFG)||{};
+const sRepo=()=>cfg.repo||`${GH}/Dashboard`,sBr=()=>cfg.branch||'board-data';
+let cState='local',cAt=0,cErr='',pushT=null,busy=false,seq=0;
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+async function gapi(path,opt={}){
+  const r=await fetch(`https://api.github.com${path}`,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${cfg.token}`,...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===404&&!opt.method)return null;
+  if(!r.ok){const e=new Error(r.status===401?'GitHub didn\'t accept the token':r.status===403||r.status===404?'The token can\'t write to '+sRepo():'GitHub answered '+r.status);e.status=r.status;throw e}
+  return r.status===204?{}:r.json();
+}
+const clean=b=>({v:2,items:b.items,pins:b.pins||[],pinsU:b.pinsU||0,gone:b.gone||{}});
+async function readRemote(){
+  if(cfg.token){const f=await gapi(`/repos/${sRepo()}/contents/${FILE}?ref=${encodeURIComponent(sBr())}`);return f?{b:JSON.parse(b64d(f.content)),sha:f.sha}:{b:null,sha:null}}
+  const r=await fetch(`https://raw.githubusercontent.com/${sRepo()}/${sBr()}/${FILE}?t=${Date.now()}`,{cache:'no-store'});
+  if(r.status===404)return{b:null};if(!r.ok)throw new Error('Couldn\'t reach GitHub');return{b:await r.json()};
+}
+function mergeBoards(L,R){
+  if(!R||!Array.isArray(R.items))return L;
+  const gone={...(R.gone||{})};for(const [k,v] of Object.entries(L.gone||{}))gone[k]=Math.max(gone[k]||0,v);
+  const lm=new Map(L.items.map(x=>[x.id,x])),rm=new Map(R.items.map(x=>[x.id,x]));
+  const items=[];
+  for(const id of [...R.items.map(x=>x.id),...L.items.map(x=>x.id).filter(id=>!rm.has(id))]){
+    const a=lm.get(id),b=rm.get(id),w=!a?b:!b?a:(a.u||0)>=(b.u||0)?a:b;
+    if(gone[id]&&gone[id]>=(w.u||0))continue;items.push(w)}
+  const lp=L.pinsU||0,rp=R.pinsU||0;
+  return{...L,v:2,items,gone,pins:lp>=rp?L.pins:(R.pins||[]),pinsU:Math.max(lp,rp)};
+}
+function markChanged(){seq++;board.dirty=true;save();queuePush();paintCloud()}
+function replaceBoard(nb){const now=Date.now(),gone={...(board.gone||{})};
+  for(const p of board.items)if(!nb.items.some(x=>x.id===p.id))gone[p.id]=now;
+  for(const p of nb.items)p.u=now;nb.gone=gone;nb.pinsU=now;board=nb;markChanged()}
+function queuePush(ms=2500){if(!cfg.token)return;clearTimeout(pushT);pushT=setTimeout(pushBoard,ms)}
+async function ensureBranch(){
+  if(await gapi(`/repos/${sRepo()}/branches/${encodeURIComponent(sBr())}`))return;
+  const repoInfo=await gapi(`/repos/${sRepo()}`);if(!repoInfo)throw new Error(`Can't find ${sRepo()}`);
+  const ref=await gapi(`/repos/${sRepo()}/git/ref/heads/${encodeURIComponent(repoInfo.default_branch)}`);
+  await gapi(`/repos/${sRepo()}/git/refs`,{method:'POST',body:JSON.stringify({ref:`refs/heads/${sBr()}`,sha:ref.object.sha})});
+}
+async function uploadShots(){   // pasted screenshots become files in the repo, so every device can show them
+  for(const p of board.items){
+    if(!(p.shots||[]).some(s=>s.startsWith('data:')))continue;
+    const out=[];
+    for(const s of p.shots){if(!s.startsWith('data:')){out.push(s);continue}
+      const path=`shots/${p.id}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.jpg`;
+      await gapi(`/repos/${sRepo()}/contents/${path}`,{method:'PUT',body:JSON.stringify({message:`Add screenshot for ${p.name}`,content:s.slice(s.indexOf(',')+1),branch:sBr()})});
+      out.push(`https://raw.githubusercontent.com/${sRepo()}/${sBr()}/${path}`)}
+    p.shots=out;p.u=Date.now();save()}
+}
+async function pushBoard(){
+  if(!cfg.token)return;if(busy){queuePush();return}
+  busy=true;cState='busy';paintCloud();const start=seq;
+  try{
+    await ensureBranch();await uploadShots();
+    for(let i=0;;i++){
+      const {b:remote,sha}=await readRemote();
+      const m=mergeBoards(board,remote),body=clean(m);
+      if(remote&&JSON.stringify(clean(remote))===JSON.stringify(body)){board={...m,dirty:false};break}
+      try{await gapi(`/repos/${sRepo()}/contents/${FILE}`,{method:'PUT',body:JSON.stringify({message:'Update board',content:b64e(JSON.stringify(body,null,1)),branch:sBr(),...(sha?{sha}:{})})});board={...m,dirty:false};break}
+      catch(e){if(i<2&&(e.status===409||e.status===422))continue;throw e}
+    }
+    if(seq!==start)board.dirty=true;
+    save();cState='ok';cAt=Date.now();cErr='';render();
+  }catch(e){cState='bad';cErr=e.message}
+  busy=false;paintCloud();if(board.dirty&&cState==='ok')queuePush();
+}
+async function pullBoard(){
+  if(busy)return;
+  try{
+    const {b:remote}=await readRemote();
+    if(!remote){cState=cfg.token?'ok':'local';cAt=Date.now();if(cfg.token)queuePush(0);paintCloud();return}
+    const m=mergeBoards(board,remote),changed=JSON.stringify(clean(m))!==JSON.stringify(clean(board));
+    board={...m,dirty:board.dirty};save();autoStage();if(changed)render();
+    cState=cfg.token?'ok':'read';cAt=Date.now();cErr='';
+    if(cfg.token&&(board.dirty||JSON.stringify(clean(m))!==JSON.stringify(clean(remote))))queuePush(0);
+  }catch(e){cState=cfg.token?'bad':'local';cErr=e.message}
+  paintCloud();
+}
+function paintCloud(){
+  const t=$('cloudTxt');if(!t)return;
+  t.textContent=cState==='busy'?'Saving…':cState==='bad'?'Sync problem':cfg.token&&board.dirty?'Saving soon…':cState==='ok'?`Synced ${agoTs(cAt)}`:cState==='read'?'Following board · read only':'This device only';
+  $('cloudBtn').style.borderColor=cState==='bad'?'var(--games)':'';
+}
+function openCloud(){
+  lastFocus=document.activeElement;
+  const draw=()=>{
+    sheet.style.setProperty('--c','var(--gold)');
+    sheet.innerHTML=`<div class="hero"><button class="xbtn" id="cx" aria-label="Close"><svg class="ico" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="kicker">Board sync</div><h2 id="dTitle" style="margin:4px 0 0;font-size:26px">The same board on every device</h2>
+    <p class="tag">Stages, next steps, notes, pins and screenshots are saved to <code>${esc(FILE)}</code> on the <code>${esc(sBr())}</code> branch of <code>${esc(sRepo())}</code>.</p></div>
+    <div class="cl">
+    <div class="stat">${cfg.token?(cState==='bad'?`<span class="ci fail">✕</span> ${esc(cErr)}`:cState==='busy'?'<span class="ci running">●</span> Saving…':`<span class="ci pass">✓</span> Connected — this device saves and syncs automatically${cAt?' · last synced '+agoTs(cAt):''}`)
+      :cState==='read'?'<span class="ci other">–</span> Showing the synced board, but this device can\'t save to it yet':'<span class="ci other">–</span> Not connected — changes stay on this device'}</div>
+    ${cfg.token?`<div class="row" style="margin-top:14px"><button class="btn pri" id="syncNow" style="background:var(--ink);color:var(--bg)">Sync now</button><button class="btn" id="disc">Disconnect this device</button></div>`:`
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token ↗</a>. Name it “Noisewater HQ”.</li>
+      <li>Under <b>Repository access</b> pick <b>Only select repositories</b> → <b>${esc(sRepo().split('/')[1])}</b>.</li>
+      <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>. Generate it and copy it.</li>
+      <li>Paste it here. Do this once on each device.</li>
+    </ol>
+    <div class="addrepo"><input class="f" id="tok" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button class="btn" id="conn">Connect</button></div>`}
+    <div class="stat warn">⚠ ${esc(sRepo())} is ${cfg.priv===false||!cfg.priv?'public, so anyone can read the board, notes included':'private'}. The token stays in this browser only and can't touch any other repo.</div>
+    <details><summary>Use a different repo or branch</summary>
+      <p>To keep notes private, create a private repo (for example <code>Dashboard-board</code>), give the token access to it, and enter it here. Every device then needs the token to see the board.</p>
+      <div class="two"><div><label class="lbl" for="cRepo">Repo</label><input class="f" id="cRepo" value="${esc(sRepo())}"></div><div><label class="lbl" for="cBr">Branch</label><input class="f" id="cBr" value="${esc(sBr())}"></div></div>
+      <div class="row"><button class="btn" id="cSave">Use this repo</button></div>
+    </details>
+    </div>`;
+    $('cx').onclick=close;
+    const conn=$('conn');if(conn){const go=async()=>{const v=$('tok').value.trim();if(!v)return;conn.textContent='Checking…';cfg={...cfg,token:v};
+      try{const r=await gapi(`/repos/${sRepo()}`);if(!r)throw new Error(`The token can't see ${sRepo()}`);cfg.priv=!!r.private;ls.set(CFG,cfg);await pullBoard();await pushBoard();toast('Connected — your board now syncs')}
+      catch(e){delete cfg.token;cState='bad';cErr=e.message;toast(e.message)}draw()};conn.onclick=go;$('tok').onkeydown=e=>{if(e.key==='Enter')go()}}
+    const sn=$('syncNow');if(sn)sn.onclick=async()=>{await pullBoard();await pushBoard();draw();toast(cState==='bad'?cErr:'Synced')};
+    const dc=$('disc');if(dc)dc.onclick=()=>{if(dc.dataset.sure){delete cfg.token;ls.set(CFG,cfg);cState='local';paintCloud();draw();toast('Disconnected')}else{dc.dataset.sure=1;dc.textContent='Tap again to disconnect'}};
+    $('cSave').onclick=()=>{cfg.repo=$('cRepo').value.trim()||undefined;cfg.branch=$('cBr').value.trim()||undefined;delete cfg.priv;ls.set(CFG,cfg);pullBoard().then(()=>{draw();if(cfg.token)pushBoard()});toast('Saved')};
+  };
+  draw();scrim.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;setTimeout(()=>$('cx')?.focus(),30);
+}
+$('cloudBtn').onclick=openCloud;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullBoard()});
+setInterval(()=>{if(document.visibilityState==='visible')pullBoard()},5*60e3);
+window.addEventListener('online',()=>{pullBoard();sync(true)});
+
+/* ---------- install as an app ---------- */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('installBtn').hidden=true};
+window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;toast('Installed — find Noisewater HQ on your home screen')});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 autoStage();
 render();
 sync(false);
+paintCloud();
+pullBoard();
 }
 </script>
 </body>
