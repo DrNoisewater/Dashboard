@@ -127,12 +127,12 @@ h1 em{font-style:normal;color:var(--gold-ink)}
 
 /* ---------- toolbar ---------- */
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;margin-top:14px;background:linear-gradient(var(--bg) 70%,transparent)}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;min-height:40px;display:inline-flex;gap:8px;align-items:center;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;transition:border-color .15s,background .15s}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:40px;display:inline-flex;gap:8px;align-items:center;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;transition:border-color .15s,background .15s}
 .chip:hover{border-color:var(--line2)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .c{font:500 12px var(--mono);opacity:.6}
 .dot{width:10px;height:10px;border-radius:3px;flex:none}
-.sbox{flex:1 1 150px;position:relative}
+.sbox{flex:1 1 110px;position:relative}
 .sbox svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
 .search{width:100%;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 40px 0 38px;font-size:15px;box-shadow:var(--shadow)}
 .search:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #e3b23c40}
@@ -235,6 +235,38 @@ textarea.f{min-height:76px;resize:vertical;line-height:1.45}
 .acts .del{margin-left:auto;color:var(--games)}
 .hint{font-size:12px;color:var(--mute);margin-top:6px}
 
+/* ---------- status ---------- */
+.ci{font:700 10px/1 var(--mono);display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;flex:none}
+.ci.pass{background:#2fbf7124;color:light-dark(#137a43,#5fd895)}
+.ci.fail{background:#e5484d24;color:light-dark(#c4272d,#ff7b80)}
+.ci.running{background:#e3b23c2e;color:var(--gold-ink)}
+.ci.other{background:var(--card2);color:var(--mute)}
+.att{margin-top:12px;padding:14px 16px}
+.att h2{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}
+.att h2 small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.att ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.att button{display:inline-flex;gap:8px;align-items:center;min-height:36px;padding:0 12px 0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:13px;text-align:left}
+.att button:hover{border-color:var(--line2)}
+.att .ai{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font:700 11px/1 var(--mono);flex:none;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.att .ai.fail{background:#e5484d1f;border-color:#e5484d55;color:light-dark(#c4272d,#ff7b80)}
+.att .ai.quiet{background:#e3b23c1f;border-color:#e3b23c66;color:var(--gold-ink)}
+.badges{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bdg{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--card2);font-size:12px;color:var(--ink);text-decoration:none}
+a.bdg:hover{border-color:var(--line2)}
+.bdg .ci{width:14px;height:14px}
+.cm{grid-column:1/-1;font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:baseline;min-width:0}
+.cm a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm a:hover{text-decoration:underline}
+.spark{grid-column:1/-1;margin-top:6px}
+.spark svg{display:block;width:100%;height:34px}
+.spark rect{fill:var(--c);opacity:.75}
+.spark rect.z{fill:var(--line);opacity:1}
+.spark rect:hover{opacity:1}
+.spark .cap2{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+.auto{font-size:12px;color:var(--mute);margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.auto button{border:0;background:none;color:var(--desk);text-decoration:underline;padding:0;font-size:12px}
+.feed .s .msg{color:var(--ink);opacity:.8}
+
 /* ---------- preview ---------- */
 .pv{padding:16px max(4vw,20px) 0}
 .pvbar{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
@@ -282,6 +314,7 @@ textarea.f{min-height:76px;resize:vertical;line-height:1.45}
 <main class="wrap">
   <section class="pipe" id="pipe" aria-label="Projects by stage"></section>
 
+  <section class="panel att" id="att" hidden aria-label="Needs attention"></section>
   <section class="ins" aria-label="GitHub activity">
     <div class="panel"><h2>Recently pushed <small id="feedNote"></small></h2><ul class="feed" id="feed"></ul></div>
     <div class="panel"><h2>Repos by language <small id="langNote"></small></h2><div class="langs" id="langs" role="list"></div>
@@ -291,7 +324,7 @@ textarea.f{min-height:76px;resize:vertical;line-height:1.45}
 
   <nav class="bar" id="bar" aria-label="Filters">
     <span id="chips" style="display:contents"></span>
-    <label class="sbox"><span class="sr">Search projects</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input class="search" id="q" type="search" placeholder="Search projects & repos" autocomplete="off"><kbd>/</kbd></label>
+    <label class="sbox"><span class="sr">Search projects</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input class="search" id="q" type="search" placeholder="Search" autocomplete="off"><kbd>/</kbd></label>
     <label><span class="sr">Arrange by</span><select class="sel" id="sort"><option value="group">By group</option><option value="stage">By stage</option><option value="recent">Recently active</option><option value="name">A–Z</option></select></label>
     <button class="chip add" id="addBtn">+ New project</button>
   </nav>
@@ -421,19 +454,23 @@ const repo=n=>RM[String(n).toLowerCase()];
 async function sync(force){
   if(!force&&gh&&Date.now()-gh.at<15*60e3){syncState='ok';paintSync();return}
   syncState='busy';paintSync();
+  // 1) data.json, written every few hours by the "Collect GitHub data" workflow: private repos, releases, builds, activity
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){const j=await r.json();if(j&&j.repos&&Object.keys(j.repos).length){gh={at:Date.now(),src:'action',generated:j.generated,repos:j.repos};ls.set(GHKEY,gh);RM=repoMap();syncState='ok';autoStage();render();if(force)toast('Up to date with the latest GitHub check');return}}}catch(e){}
+  // 2) no data file (opened as a local file, or the workflow hasn't run yet): public repos straight from the API
   try{
     const r=await fetch(`https://api.github.com/users/${GH}/repos?per_page=100&sort=pushed&type=owner`,{headers:{Accept:'application/vnd.github+json'}});
     if(!r.ok)throw new Error(r.status===403?'rate':'http');
     const list=await r.json(),repos={};
     for(const x of list)repos[x.name]={name:x.name,lang:x.language||'',desc:x.description||'',pushed:(x.pushed_at||'').slice(0,10),pushedAt:x.pushed_at,created:(x.created_at||'').slice(0,10),stars:x.stargazers_count,pages:x.has_pages?1:0,home:x.homepage||'',priv:x.private?1:0,fork:x.fork?1:0,url:x.html_url,live:1};
-    gh={at:Date.now(),repos};ls.set(GHKEY,gh);RM=repoMap();syncState='ok';
-    render();if(force)toast(`Synced ${list.length} public repos`);
+    gh={at:Date.now(),src:'api',repos};ls.set(GHKEY,gh);RM=repoMap();syncState='ok';
+    autoStage();render();if(force)toast(`Synced ${list.length} public repos`);
   }catch(e){syncState=e.message==='rate'?'rate':'bad';paintSync();if(force)toast(syncState==='rate'?'GitHub rate limit hit — try again in a bit':'Couldn\'t reach GitHub — showing saved repo info')}
 }
 function paintSync(){
   const led=$('led'),t=$('syncTxt');
   led.className='led '+({ok:'ok',busy:'busy',bad:'bad',rate:'bad'}[syncState]||'');
-  t.textContent=syncState==='busy'?'Syncing…':syncState==='ok'&&gh?`Synced ${agoTs(gh.at)}`:syncState==='rate'?'Rate limited':syncState==='bad'?'Offline · saved data':'GitHub';
+  t.textContent=syncState==='busy'?'Syncing…':syncState==='ok'&&gh?(gh.src==='action'&&gh.generated?`GitHub checked ${agoTs(Date.parse(gh.generated))}`:`Public repos · ${agoTs(gh.at)}`):syncState==='rate'?'Rate limited':syncState==='bad'?'Offline · saved data':'GitHub';
 }
 
 /* ---------- helpers ---------- */
@@ -441,11 +478,31 @@ const stageName=s=>s<0?'Shelved':STAGES[s];
 const langName=l=>l==='ShaderLab'?'Unity':l||'';
 const days=d=>Math.round((Date.now()-new Date(d+'T12:00:00'))/864e5);
 const ago=d=>{if(!d)return'';const n=days(d);return n<=0?'today':n===1?'yesterday':n<14?n+'d ago':n<60?Math.round(n/7)+'w ago':n<365?Math.round(n/30)+'mo ago':Math.round(n/365)+'y ago'};
-const agoTs=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':Math.round(m/60)+'h ago'};
+const agoTs=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<2880?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
 const lastOf=p=>[p.touched,...(p.repos||[]).map(n=>repo(n)?.pushed)].filter(Boolean).sort().pop()||'';
 const langOf=p=>{for(const n of p.repos||[]){const l=langName(repo(n)?.lang);if(l)return l}return''};
 const pagesOf=p=>{for(const n of p.repos||[]){const r=repo(n);if(!r)continue;if(r.home)return r.home;if(r.pages)return`https://${GH.toLowerCase()}.github.io/${r.name}/`}return''};
 const catC=k=>(CATS[k]||CATS.tools).c;
+const CI={pass:['✓','Build passing'],fail:['✕','Build failing'],running:['●','Build running'],other:['–','Last build cancelled or skipped']};
+const ciDot=st=>st&&CI[st]?`<span class="ci ${st}" aria-hidden="true">${CI[st][0]}</span>`:'';
+const ciOf=p=>{let w=null;const rank={fail:3,running:2,other:1,pass:0};for(const n of p.repos||[]){const c=repo(n)?.ci;if(c&&(w===null||rank[c.state]>rank[w]))w=c.state}return w};
+const relOf=p=>{for(const n of p.repos||[]){const r=repo(n)?.release;if(r)return r}return null};
+/* Automatic stage: GitHub can only move a project forward, never back, and never touches a stage you picked yourself. */
+function suggest(p){let s=null,why='';
+  for(const n of p.repos||[]){const r=repo(n);if(!r)continue;
+    if(r.release){const m=/(\d+)/.exec(r.release.tag||'');const v=m&&+m[1]>=1?4:3;if(s===null||v>s){s=v;why=`${r.release.tag} released`}}
+    else if(r.pushed&&days(r.pushed)<=30&&(s===null||s<2)){s=2;why='commits in the last 30 days'}}
+  return s===null?null:{s,why}}
+function autoStage(){let ch=0;for(const p of board.items){if(p.manual||p.stage<0)continue;const g=suggest(p);if(g&&g.s>p.stage){p.stage=g.s;p.auto=g.why;ch++}}if(ch)save()}
+function repoBadges(r){const u=`https://github.com/${GH}/${encodeURIComponent(r.name)}`,b=[];
+  if(r.release)b.push(`<a class="bdg" href="${esc(r.release.url||u+'/releases')}" target="_blank" rel="noopener">🏷 ${esc(r.release.tag)}${r.release.date?' · '+ago(r.release.date):''}${r.release.downloads?` · ${r.release.downloads.toLocaleString()} download${r.release.downloads===1?'':'s'}`:''}</a>`);
+  if(r.ci)b.push(`<a class="bdg" href="${esc(r.ci.url)}" target="_blank" rel="noopener">${ciDot(r.ci.state)}${CI[r.ci.state]?.[1]||'Build'}${r.ci.name?' · '+esc(r.ci.name):''}</a>`);
+  if(r.issues!=null)b.push(`<a class="bdg" href="${u}/issues" target="_blank" rel="noopener">${r.issues} open issue${r.issues===1?'':'s'}</a>`);
+  if(r.prs!=null)b.push(`<a class="bdg" href="${u}/pulls" target="_blank" rel="noopener">${r.prs} open PR${r.prs===1?'':'s'}</a>`);
+  return b.length?`<div class="badges">${b.join('')}</div>`:''}
+function spark(w){if(!Array.isArray(w)||!w.length)return'';const max=Math.max(1,...w),n=w.length,bw=100/n,tot=w.reduce((a,b)=>a+b,0);
+  const start=Date.now()-n*7*864e5;
+  return `<div class="spark"><svg viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${tot} commits in the last ${n} weeks">${w.map((v,i)=>{const h=v?Math.max(3,v/max*32):2;const wk=new Date(start+i*7*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<rect class="${v?'':'z'}" x="${(i*bw+.15).toFixed(2)}" y="${34-h}" width="${(bw-.3).toFixed(2)}" height="${h}" rx=".4"><title>Week of ${wk}: ${v} commit${v===1?'':'s'}</title></rect>`}).join('')}</svg><div class="cap2"><span>${tot} commit${tot===1?'':'s'} in the last year</span><span>now</span></div></div>`}
 const numOf=p=>board.items.indexOf(p)+1;
 const pad=n=>String(n).padStart(2,'0');
 
@@ -457,13 +514,13 @@ function tile(p,k){
   const pin=board.pins.includes(p.id),lv=lvlOf(p.stage),live=pagesOf(p),lang=langOf(p),last=lastOf(p);
   const pips=STAGES.map((_,s)=>`<i class="${p.stage>=s?'on':''}"></i>`).join('');
   const bubbles=p.stage===2||p.stage===3?'<span class="bub" style="left:14%"></span><span class="bub"></span><span class="bub"></span><span class="bub"></span>':'';
-  return `<button class="tile${p.stage<0?' shelved':''}" style="--c:${catC(p.cat)};--i:${k}" data-id="${esc(p.id)}" aria-label="${esc(p.name)}: ${stageName(p.stage)}${lang?', '+esc(lang):''}${last?', active '+ago(last):''}">
+  return `<button class="tile${p.stage<0?' shelved':''}" style="--c:${catC(p.cat)};--i:${k}" data-id="${esc(p.id)}" aria-label="${esc(p.name)}: ${stageName(p.stage)}${lang?', '+esc(lang):''}${ciOf(p)?', '+CI[ciOf(p)][1]:''}${relOf(p)?', '+esc(relOf(p).tag):''}${last?', active '+ago(last):''}">
   <span class="cap"></span><span class="lvl" data-h="${lv}"></span>${bubbles}
   <span class="num"><span>${pad(numOf(p))}</span>${pin?'<span class="star" aria-hidden="true">★</span>':`<span class="pips" aria-hidden="true">${p.stage<0?'':pips}</span>`}</span>
   <span class="sym">${esc(p.sym)}</span>
   <span class="nm">${esc(p.name)}</span>
   <span class="st"><span>${stageName(p.stage)}</span>${last?`<span class="sep">·</span><span>${ago(last)}</span>`:''}</span>
-  <span class="st" style="margin-top:3px"><span class="lng">${esc(lang||(p.repos.length?'':'no repo'))}</span><span class="flags" style="margin-left:auto">${live?'<span class="flag live">Live</span>':''}${p.repos.length>1?`<span class="flag">${p.repos.length} repos</span>`:''}</span></span>
+  <span class="st" style="margin-top:3px"><span class="lng">${esc(lang||(p.repos.length?'':'no repo'))}</span><span class="flags" style="margin-left:auto">${ciDot(ciOf(p))}${relOf(p)?`<span class="flag">${esc(relOf(p).tag.slice(0,9))}</span>`:''}${live?'<span class="flag live">Live</span>':''}</span></span>
   </button>`;
 }
 const matches=p=>{if(fCat!=='all'&&p.cat!==fCat)return false;if(fStage!==null&&p.stage!==fStage)return false;
@@ -485,8 +542,8 @@ function render(){
   // feed
   const owner=n=>items.find(p=>(p.repos||[]).some(r=>r.toLowerCase()===n.toLowerCase()));
   const recent=all.filter(r=>r.pushed).sort((a,b)=>(b.pushedAt||b.pushed).localeCompare(a.pushedAt||a.pushed)).slice(0,9);
-  $('feed').innerHTML=recent.map(r=>{const p=owner(r.name);return `<li><button data-open="${esc(p?p.id:'')}" data-repo="${esc(r.name)}"><span class="mini" style="--c:${p?catC(p.cat):'var(--shelf)'}">${esc(p?p.sym:'?')}</span><span><div class="t">${esc(r.name)}</div><div class="s">${esc(p?p.name:'Not on the board')}${r.lang?' · '+esc(langName(r.lang)):''}</div></span><span class="a">${days(r.pushed)<=3?'<span class="fresh" aria-hidden="true"></span>':''}${ago(r.pushed)}</span></button></li>`}).join('');
-  $('feedNote').textContent=gh?'from GitHub':'saved snapshot';
+  $('feed').innerHTML=recent.map(r=>{const p=owner(r.name);return `<li><button data-open="${esc(p?p.id:'')}" data-repo="${esc(r.name)}"><span class="mini" style="--c:${p?catC(p.cat):'var(--shelf)'}">${esc(p?p.sym:'?')}</span><span><div class="t">${esc(r.name)}</div><div class="s">${r.commit&&r.commit.msg?`<span class="msg">${esc(r.commit.msg)}</span>`:esc(p?p.name:'Not on the board')+(r.lang?' · '+esc(langName(r.lang)):'')}</div></span><span class="a">${r.ci?ciDot(r.ci.state)+' ':''}${days(r.pushed)<=3?'<span class="fresh" aria-hidden="true"></span>':''}${ago(r.pushed)}</span></button></li>`}).join('');
+  $('feedNote').innerHTML=gh&&gh.src==='action'?`<a href="https://github.com/${GH}/Dashboard/actions/workflows/collect.yml" target="_blank" rel="noopener" style="color:inherit">checked every 3h ↗</a>`:gh?'public repos, live':'saved snapshot';
 
   // languages
   const L={};for(const r of all){const l=langName(r.lang)||'Other';L[l]=(L[l]||0)+1}
@@ -495,7 +552,19 @@ function render(){
   $('langs').innerHTML=lang.map(([n,v])=>`<div class="lr" role="listitem" title="${esc(n)}: ${v} repo${v>1?'s':''}"><span>${esc(n)}</span><span class="bar" data-w="${v/lmax*100}" style="width:0"></span><span class="v">${v}</span></div>`).join('');
   $('langNote').textContent=`${all.length} repos`;
   const priv=all.filter(r=>r.priv).length,pages=all.filter(r=>r.pages).length,month=all.filter(r=>r.pushed&&days(r.pushed)<=30).length;
-  $('totals').innerHTML=`<span><b>${month}</b>pushed in 30 days</span><span><b>${pages}</b>live on Pages</span><span><b>${priv}</b>private</span>`;
+  const sum=k=>all.reduce((n,r)=>n+(r[k]||0),0),rels=all.filter(r=>r.release).length;
+  $('totals').innerHTML=`<span><b>${month}</b>pushed in 30 days</span><span><b>${rels}</b>with releases</span><span><b>${pages}</b>live on Pages</span><span><b>${sum('issues')}</b>open issues</span><span><b>${sum('prs')}</b>open PRs</span><span><b>${priv}</b>private</span>`;
+
+  // needs attention
+  const att=[];
+  for(const r of all){const p=owner(r.name),id=esc(p?p.id:''),rn=esc(r.name);
+    if(r.ci&&r.ci.state==='fail')att.push([0,`<button data-open="${id}" data-repo="${rn}"><span class="ai fail">✕</span>${rn} build failing</button>`]);
+    if(r.prs)att.push([1,`<button data-open="${id}" data-repo="${rn}"><span class="ai">⇄</span>${r.prs} open PR${r.prs>1?'s':''} on ${rn}</button>`]);
+    if(r.issues)att.push([2,`<button data-open="${id}" data-repo="${rn}"><span class="ai">!</span>${r.issues} open issue${r.issues>1?'s':''} on ${rn}</button>`])}
+  for(const p of items)if((p.stage===2||p.stage===3)&&p.repos.length){const l=lastOf(p);if(l&&days(l)>45)att.push([3,`<button data-open="${esc(p.id)}"><span class="ai quiet">z</span>${esc(p.name)} quiet for ${ago(l).replace(' ago','')}</button>`])}
+  att.sort((a,b)=>a[0]-b[0]);
+  $('att').hidden=!att.length;
+  $('att').innerHTML=`<h2>Needs attention <small>${att.length} item${att.length===1?'':'s'}</small></h2><ul>${att.slice(0,12).map(x=>`<li>${x[1]}</li>`).join('')}</ul>`;
 
   // unlinked repos
   const linked=new Set(items.flatMap(p=>(p.repos||[]).map(r=>r.toLowerCase())));
@@ -553,11 +622,15 @@ function open(id,preset){
       <label class="lbl" for="iCat">Group</label><select class="f" id="iCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${d.cat===k?' selected':''}>${v.n}</option>`).join('')}</select>`
     :(d.facts.length?`<ul class="facts">${d.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'')}
     <span class="lbl">Stage</span><div class="seg" id="seg">${[0,1,2,3,4,-1].map(s=>`<button data-s="${s}" aria-pressed="${d.stage===s}"><span class="lvl" style="height:${lvlOf(s)}%"></span><span>${stageName(s)}</span></button>`).join('')}</div>
+    ${!d.manual&&d.auto&&d.stage>=0?`<div class="auto">Set from GitHub: ${esc(d.auto)}. Pick a stage to set it yourself.</div>`:d.manual&&d.repos.length?`<div class="auto">You set this stage. <button id="autoBtn">Let GitHub move it forward</button></div>`:''}
     <label class="lbl" for="iNext">Next up</label><textarea class="f" id="iNext" placeholder="What's the next thing to do?">${esc(d.next)}</textarea>
     <span class="lbl"><span>Repos</span><span style="text-transform:none;letter-spacing:0;font-weight:500">${d.repos.length||'none'}</span></span>
     <div class="repos">${d.repos.map(n=>{const r=repo(n)||{name:n};return `<div class="repo"><div class="rn">${esc(r.name||n)}${r.priv?'<span class="lock">Private</span>':''}${r.fork?'<span class="lock">Fork</span>':''}</div>
       <div class="rm">${[langName(r.lang),r.pushed?'pushed '+ago(r.pushed):'',r.stars?'★ '+r.stars:''].filter(Boolean).map(esc).join(' · ')||'Not found on GitHub yet'}</div>
       ${r.desc&&r.desc!==r.name?`<div class="rd">${esc(r.desc)}</div>`:''}
+      ${repoBadges(r)}
+      ${r.commit&&r.commit.msg?`<div class="cm">Last commit <a href="${esc(r.commit.url)}" target="_blank" rel="noopener">${esc(r.commit.msg)}</a><span style="flex:none">· ${ago(r.commit.date)}</span></div>`:''}
+      ${spark(r.weeks)}
       <div class="ra"><a class="btn" href="https://github.com/${GH}/${encodeURIComponent(r.name||n)}" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" data-unlink="${esc(n)}" aria-label="Unlink ${esc(n)}">✕</button></div></div>`}).join('')}</div>
     <div class="addrepo"><input class="f" id="iRepo" list="repoList" placeholder="Link a repo by name" autocomplete="off"><button class="btn" id="linkBtn">Link</button></div>
     <datalist id="repoList">${Object.values(RM).filter(r=>r.name&&!d.repos.includes(r.name)).map(r=>`<option value="${esc(r.name)}">`).join('')}</datalist>
@@ -570,7 +643,8 @@ function open(id,preset){
     if(oldPv&&sheet.contains(oldPv)===false&&oldPv.innerHTML){$('pv').replaceWith(oldPv)}else preview(d,isNew?null:p);
     const grab=()=>{for(const [k,el] of [['name','iName'],['sym','iSym'],['tag','iTag'],['cat','iCat'],['next','iNext'],['link','iLink'],['notes','iNotes']]){const e=$(el);if(e)d[k]=e.value.trim()}};
     const keep=fn=>()=>{grab();const y=sheet.scrollTop;fn();draw();sheet.scrollTop=y};
-    sheet.querySelectorAll('#seg button').forEach(b=>b.onclick=keep(()=>{d.stage=+b.dataset.s}));
+    sheet.querySelectorAll('#seg button').forEach(b=>b.onclick=keep(()=>{d.stage=+b.dataset.s;d.manual=true;delete d.auto}));
+    const ab=$('autoBtn');if(ab)ab.onclick=keep(()=>{d.manual=false;const g=suggest(d);if(g&&g.s>d.stage&&d.stage>=0){d.stage=g.s;d.auto=g.why}});
     $('iCat').onchange=keep(()=>{});
     sheet.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=keep(()=>{d.repos=d.repos.filter(x=>x!==b.dataset.unlink)}));
     const link=keep(()=>{const v=$('iRepo').value.trim().replace(/^https?:\/\/github\.com\/[^/]+\//i,'').replace(/\/.*$/,'');if(!v)return;const r=repo(v);const n=r?r.name:v;if(!d.repos.includes(n))d.repos.push(n)});
@@ -676,6 +750,7 @@ $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stri
 $('loadBtn').onclick=()=>{try{const b=migrate(JSON.parse($('io').value));if(!b)throw 0;board=b;save();render();msg('Loaded')}catch(e){msg('That doesn\'t look like a board')}};
 $('resetBtn').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){board=fresh();save();render();b.dataset.sure='';b.textContent='Reset to starting board';msg('Reset')}else{b.dataset.sure=1;b.textContent='Tap again to reset'}};
 
+autoStage();
 render();
 sync(false);
 }

@@ -15,16 +15,39 @@ Outside requests: Google Fonts (falls back to system fonts) and the public GitHu
 ## What's on it
 
 - **Stage counters**: tap one to filter by stage, tap again to clear
-- **Recently pushed** and **Repos by language**, from GitHub
+- **Needs attention**: failing builds, open PRs and issues, projects that have gone quiet
+- **Recently pushed** (with the last commit and build status) and **Repos by language**
 - **New on GitHub**: public repos that aren't on the board yet show up here; tap one to add it
 - **Group chips, search** (`/`) and **Arrange by** (group, stage, recent, A–Z)
 - **Tap a tile** to change its stage, set the next step, link repos, add a link and notes, pin it to Focus, or remove it
 - **Previews**: the detail panel shows a live, playable preview for projects on GitHub Pages, and screenshots for the rest. Paste one (Win+Shift+S, then Ctrl+V), drop an image or pick a file; up to 6 per project, saved in this browser. To make a screenshot show on every device, commit it as `shots/<project id>.png` (or `.jpg` / `.webp`), e.g. `shots/stagehand.png`.
 - **+ New project** (`N`) and a light/dark/auto theme switch
 
-## GitHub sync
+## GitHub data
 
-On load the page fetches `api.github.com/users/DrNoisewater/repos` (no token, so public repos only) and caches it for 15 minutes; the header pill shows the sync state and refreshes on tap. Private repos keep the details in the `REPOS` table in `index.html`. If GitHub can't be reached, or the 60-requests-an-hour limit is hit, the saved details are shown.
+A scheduled job, **Collect GitHub data** (`.github/workflows/collect.yml`, which runs `scripts/collect.mjs`), checks every repo every 3 hours and writes `data.json`. It records, for each repo:
+
+- the latest release (tag, date, downloads)
+- whether the latest build (GitHub Actions run) passed or failed
+- open issues and pull requests
+- the last commit
+- 52 weeks of commit activity
+
+The page reads `data.json`. If it isn't there (for example, when you open `index.html` as a local file), the page falls back to GitHub's public API, then to the `REPOS` table saved in `index.html`.
+
+The job also moves a project's stage forward on its own: a 1.0+ release → Shipped, a 0.x release → Testing, commits in the last 30 days → Building. It never moves a project back, and never changes a stage you picked yourself. Projects that are Building or Testing but haven't had a push in 45 days show up under **Needs attention**, with failing builds, open PRs and issues.
+
+### One-time setup
+
+1. **Turn on Pages:** Settings → Pages → Deploy from a branch → `main` / root.
+2. **Include private repos (optional).** Without this step the job uses GitHub's built-in token and sees public repos only.
+   - Go to GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
+   - Repository access: **All repositories**.
+   - Permissions (all **Read-only**): Actions, Contents, Issues, Pull requests. Metadata is added automatically.
+   - In this repo, go to Settings → Secrets and variables → Actions → New repository secret. Name it `NW_TOKEN` and paste the token.
+3. Go to Actions → **Collect GitHub data** → **Run workflow** to run it right away.
+
+Because this repo is public, `data.json` is public too. Private repos appear with their name, language, dates, release tag and build status, but without their description or commit messages (`PRIVATE: basic` in the workflow). Set it to `hide` to leave private repos out, or `full` to include everything.
 
 ## Data
 

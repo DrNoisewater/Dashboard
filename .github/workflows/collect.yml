@@ -1,0 +1,46 @@
+name: Collect GitHub data
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # every 3 hours
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: ['scripts/collect.mjs', '.github/workflows/collect.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gather repo status
+        run: node scripts/collect.mjs
+        env:
+          GH_TOKEN: ${{ secrets.NW_TOKEN || github.token }}
+          PRIVATE: basic
+      - name: Commit data.json if it changed
+        id: commit
+        run: |
+          git add data.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update dashboard data"
+          git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == '1'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages not set up yet"
+        env:
+          GH_TOKEN: ${{ github.token }}
