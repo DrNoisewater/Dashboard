@@ -19,6 +19,7 @@ Outside requests: Google Fonts (falls back to system fonts) and the public GitHu
 - **New on GitHub**: public repos that aren't on the board yet show up here; tap one to add it
 - **Group chips, search** (`/`) and **Arrange by** (group, stage, recent, A–Z)
 - **Tap a tile** to change its stage, set the next step, link repos, add a link and notes, pin it to Focus, or remove it
+- **Previews**: the detail panel shows a live, playable preview for projects on GitHub Pages, and screenshots for the rest. Paste one (Win+Shift+S, then Ctrl+V), drop an image or pick a file; up to 6 per project, saved in this browser. To make a screenshot show on every device, commit it as `shots/<project id>.png` (or `.jpg` / `.webp`), e.g. `shots/stagehand.png`.
 - **+ New project** (`N`) and a light/dark/auto theme switch
 
 ## GitHub sync
