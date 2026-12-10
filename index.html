@@ -510,7 +510,7 @@ const relOf=p=>{for(const n of p.repos||[]){const r=repo(n)?.release;if(r)return
 /* Automatic stage: GitHub can only move a project forward, never back, and never touches a stage you picked yourself. */
 function suggest(p){let s=null,why='';
   for(const n of p.repos||[]){const r=repo(n);if(!r)continue;
-    if(r.release){const m=/(\d+)/.exec(r.release.tag||'');const v=m&&+m[1]>=1?4:3;if(s===null||v>s){s=v;why=`${r.release.tag} released`}}
+    if(r.release&&/\d/.test(r.release.tag||'')){const m=/(\d+)/.exec(r.release.tag);const v=+m[1]>=1?4:3;if(s===null||v>s){s=v;why=`${r.release.tag} released`}}
     else if(r.pushed&&days(r.pushed)<=30&&(s===null||s<2)){s=2;why='commits in the last 30 days'}}
   return s===null?null:{s,why}}
 function autoStage(){let ch=0;for(const p of board.items){if(p.manual||p.stage<0)continue;const g=suggest(p);if(g&&g.s>p.stage){p.stage=g.s;p.auto=g.why;ch++}}if(ch)save()}
