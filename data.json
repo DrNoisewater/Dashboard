@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T19:51:51.166Z",
+ "generated": "2026-12-11T10:56:52.760Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -85,8 +85,8 @@
     0,
     0,
     0,
-    0,
-    2
+    2,
+    0
    ]
   },
   "Chess": {
@@ -249,8 +249,8 @@
     0,
     0,
     0,
-    0,
-    5
+    5,
+    0
    ]
   },
   "Dashboard": {
@@ -259,7 +259,7 @@
    "desc": "",
    "created": "2026-12-10",
    "pushed": "2026-12-10",
-   "pushedAt": "2026-12-10T19:41:40Z",
+   "pushedAt": "2026-12-10T20:16:51Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -270,15 +270,15 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Real GitHub data: scheduled collector, build/release/issue status, auto stages, activity charts",
+    "msg": "Update dashboard data",
     "date": "2026-12-10",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/7b3980e15f75c80f13028c1c993ce62c6b3bf0e4"
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/87b65b5651018336929b1547f10304242f88269d"
    },
    "ci": {
     "state": "running",
     "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/48633107603",
-    "date": "2026-12-10"
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/48768376840",
+    "date": "2026-12-11"
    },
    "weeks": [
     0,
@@ -332,7 +332,7 @@
     0,
     0,
     0,
-    0
+    4
    ]
   },
   "DealNight-v1.0.0": {
@@ -340,8 +340,8 @@
    "lang": "C#",
    "desc": "DealNight",
    "created": "2026-09-20",
-   "pushed": "2026-09-20",
-   "pushedAt": "2026-09-20T00:41:39Z",
+   "pushed": "2026-12-10",
+   "pushedAt": "2026-12-10T21:58:06Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -357,11 +357,16 @@
     "downloads": 3
    },
    "commit": {
-    "msg": "Initial commit",
-    "date": "2026-09-20",
-    "url": "https://github.com/DrNoisewater/DealNight-v1.0.0/commit/86752554986fedf67bc394f311e79dcd2bc37114"
+    "msg": "Merge pull request #1 from DrNoisewater/ccr-4802da7b-bys64r",
+    "date": "2026-12-10",
+    "url": "https://github.com/DrNoisewater/DealNight-v1.0.0/commit/e142ae871757a1e686c529da3c1a5c8055c8cd95"
    },
-   "ci": null,
+   "ci": {
+    "state": "pass",
+    "name": "Build and release",
+    "url": "https://github.com/DrNoisewater/DealNight-v1.0.0/actions/runs/48655288859",
+    "date": "2026-12-10"
+   },
    "weeks": [
     0,
     0,
@@ -414,7 +419,7 @@
     0,
     0,
     0,
-    0
+    2
    ]
   },
   "Deepfield": {
@@ -502,6 +507,88 @@
     0,
     0,
     10
+   ]
+  },
+  "GameNight": {
+   "name": "GameNight",
+   "lang": "JavaScript",
+   "desc": "",
+   "created": "2026-12-10",
+   "pushed": "2026-12-11",
+   "pushedAt": "2026-12-11T03:06:48Z",
+   "stars": 0,
+   "pages": 0,
+   "home": "",
+   "priv": 0,
+   "fork": 0,
+   "archived": 0,
+   "issues": 0,
+   "prs": 0,
+   "release": {
+    "tag": "v1.0.15",
+    "date": "2026-12-11",
+    "url": "https://github.com/DrNoisewater/GameNight/releases/tag/v1.0.15",
+    "downloads": 0
+   },
+   "commit": {
+    "msg": "Handoff: drop finished polish items",
+    "date": "2026-12-10",
+    "url": "https://github.com/DrNoisewater/GameNight/commit/8d98f6f8f9a0f1db2c3031b1bfc75abd86ae4043"
+   },
+   "ci": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
    ]
   },
   "GameOfLife": {
@@ -1361,12 +1448,12 @@
     0,
     0,
     7,
-    100,
-    55,
-    143,
+    109,
+    64,
+    125,
     147,
-    40,
-    37
+    62,
+    15
    ]
   },
   "Stagehand-Experimental": {
@@ -1499,8 +1586,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
