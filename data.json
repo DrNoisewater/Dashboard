@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T02:05:12.427Z",
+ "generated": "2026-12-15T23:24:55.990Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -258,8 +258,8 @@
    "lang": "HTML",
    "desc": "",
    "created": "2026-12-10",
-   "pushed": "2026-12-14",
-   "pushedAt": "2026-12-14T05:44:15Z",
+   "pushed": "2026-12-15",
+   "pushedAt": "2026-12-15T02:05:13Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -271,13 +271,13 @@
    "release": null,
    "commit": {
     "msg": "Update dashboard data",
-    "date": "2026-12-14",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/8e2c66a0c453b431454cbce61a14e199ca6600e3"
+    "date": "2026-12-15",
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/7cc3ab5fd07b52329f3e36b1c0ca4cffd8dea11d"
    },
    "ci": {
     "state": "running",
     "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/49443724825",
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/49673457753",
     "date": "2026-12-15"
    },
    "weeks": [
@@ -515,7 +515,7 @@
    "desc": "",
    "created": "2026-12-10",
    "pushed": "2026-12-15",
-   "pushedAt": "2026-12-15T00:10:19Z",
+   "pushedAt": "2026-12-15T23:04:39Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -525,9 +525,9 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v1.0.25",
+    "tag": "v1.0.27",
     "date": "2026-12-15",
-    "url": "https://github.com/DrNoisewater/GameNight/releases/tag/v1.0.25",
+    "url": "https://github.com/DrNoisewater/GameNight/releases/tag/v1.0.27",
     "downloads": 0
    },
    "commit": {
