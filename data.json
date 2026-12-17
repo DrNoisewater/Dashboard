@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T10:01:51.590Z",
+ "generated": "2026-12-17T17:57:23.428Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -259,7 +259,7 @@
    "desc": "",
    "created": "2026-12-10",
    "pushed": "2026-12-17",
-   "pushedAt": "2026-12-17T01:48:52Z",
+   "pushedAt": "2026-12-17T10:01:52Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -272,12 +272,12 @@
    "commit": {
     "msg": "Update dashboard data",
     "date": "2026-12-17",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/38d0e286dce80888b05e8e6fc34bfccf4be366fb"
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/e6b0bee27d4f8308b874aa24f11d648e14f2f7d4"
    },
    "ci": {
     "state": "running",
     "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50026770841",
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50119974626",
     "date": "2026-12-17"
    },
    "weeks": [
@@ -785,8 +785,8 @@
    "lang": "Python",
    "desc": "",
    "created": "2026-12-16",
-   "pushed": "2026-12-16",
-   "pushedAt": "2026-12-16T23:44:52Z",
+   "pushed": "2026-12-17",
+   "pushedAt": "2026-12-17T16:32:22Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -802,9 +802,9 @@
     "downloads": 0
    },
    "commit": {
-    "msg": "Status page on server port 8095 (8080 is commonly taken)",
-    "date": "2026-12-16",
-    "url": "https://github.com/DrNoisewater/Headsup/commit/4e6552a5c404d2ed6d81e529f2a038de4417a9bd"
+    "msg": "Per-place schedules: choose days and times for each place (v0.3.0) (#2)",
+    "date": "2026-12-17",
+    "url": "https://github.com/DrNoisewater/Headsup/commit/168af7ce1fb34adc2e0f4aba6625a44992745bfe"
    },
    "ci": null,
    "weeks": [
