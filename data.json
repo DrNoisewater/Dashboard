@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T22:13:31.478Z",
+ "generated": "2026-12-18T05:34:34.885Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -84,8 +84,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0
    ]
   },
@@ -248,8 +248,8 @@
     0,
     0,
     0,
-    0,
     5,
+    0,
     0
    ]
   },
@@ -259,7 +259,7 @@
    "desc": "",
    "created": "2026-12-10",
    "pushed": "2026-12-17",
-   "pushedAt": "2026-12-17T17:57:24Z",
+   "pushedAt": "2026-12-17T22:13:32Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -272,13 +272,13 @@
    "commit": {
     "msg": "Update dashboard data",
     "date": "2026-12-17",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/3a5c796cb99a948915185e305cc37d46ec840a6f"
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/53b19233d7dea711cc773969f543a02158f01d7e"
    },
    "ci": {
     "state": "running",
     "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50170383656",
-    "date": "2026-12-17"
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50233250584",
+    "date": "2026-12-18"
    },
    "weeks": [
     0,
@@ -331,7 +331,7 @@
     0,
     0,
     0,
-    0,
+    4,
     13
    ]
   },
@@ -418,8 +418,8 @@
     0,
     0,
     0,
-    0,
-    2
+    2,
+    0
    ]
   },
   "Deepfield": {
@@ -509,6 +509,83 @@
     0
    ]
   },
+  "FengShui": {
+   "name": "FengShui",
+   "lang": "HTML",
+   "desc": "",
+   "created": "2026-12-17",
+   "pushed": "2026-12-18",
+   "pushedAt": "2026-12-18T00:37:11Z",
+   "stars": 0,
+   "pages": 0,
+   "home": "",
+   "priv": 0,
+   "fork": 0,
+   "archived": 0,
+   "issues": 0,
+   "prs": 0,
+   "release": null,
+   "commit": {
+    "msg": "Add floor plan reference image",
+    "date": "2026-12-18",
+    "url": "https://github.com/DrNoisewater/FengShui/commit/5ccf661207e26406302ad08b1694bf2336fe5547"
+   },
+   "ci": null,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
   "GameNight": {
    "name": "GameNight",
    "lang": "JavaScript",
@@ -587,8 +664,8 @@
     0,
     0,
     0,
-    0,
-    3
+    3,
+    0
    ]
   },
   "GameOfLife": {
@@ -785,8 +862,8 @@
    "lang": "Python",
    "desc": "",
    "created": "2026-12-16",
-   "pushed": "2026-12-17",
-   "pushedAt": "2026-12-17T16:32:22Z",
+   "pushed": "2026-12-18",
+   "pushedAt": "2026-12-18T00:47:42Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -802,9 +879,91 @@
     "downloads": 0
    },
    "commit": {
-    "msg": "Per-place schedules: choose days and times for each place (v0.3.0) (#2)",
-    "date": "2026-12-17",
-    "url": "https://github.com/DrNoisewater/Headsup/commit/168af7ce1fb34adc2e0f4aba6625a44992745bfe"
+    "msg": "Wake-up alarm: wake people early when traffic means leaving sooner (Android via urgent ntfy, iPhone via a Shortcut that ",
+    "date": "2026-12-18",
+    "url": "https://github.com/DrNoisewater/Headsup/commit/6d754a1bf771f08ab653c4cc6cdb7420860704d8"
+   },
+   "ci": {
+    "state": "pass",
+    "name": "Tests",
+    "url": "https://github.com/DrNoisewater/Headsup/actions/runs/50195557292",
+    "date": "2026-12-18"
+   },
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7
+   ]
+  },
+  "Magnitude": {
+   "name": "Magnitude",
+   "lang": "HTML",
+   "desc": "",
+   "created": "2026-12-18",
+   "pushed": "2026-12-18",
+   "pushedAt": "2026-12-18T00:45:17Z",
+   "stars": 0,
+   "pages": 0,
+   "home": "",
+   "priv": 0,
+   "fork": 0,
+   "archived": 0,
+   "issues": 0,
+   "prs": 0,
+   "release": null,
+   "commit": {
+    "msg": "Initial commit: Magnitude interactive scale-of-the-universe zoom",
+    "date": "2026-12-18",
+    "url": "https://github.com/DrNoisewater/Magnitude/commit/086c49c529bff44af9dea2fc99e94ea88fa06be2"
    },
    "ci": null,
    "weeks": [
@@ -859,7 +1018,7 @@
     0,
     0,
     0,
-    3
+    0
    ]
   },
   "MazeRunner": {
@@ -1529,12 +1688,12 @@
     0,
     0,
     7,
-    100,
-    55,
-    143,
+    109,
+    64,
+    125,
     147,
-    40,
-    37,
+    62,
+    15,
     6
    ]
   },
@@ -1667,8 +1826,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -1895,7 +2054,7 @@
     "tag": "v1.5.0",
     "date": "2026-11-24",
     "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.5.0",
-    "downloads": 13
+    "downloads": 14
    },
    "commit": {
     "msg": "Merge pull request #7 from DrNoisewater/claude/pensive-goldberg-k6f6gk",
