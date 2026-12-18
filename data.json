@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T12:58:18.667Z",
+ "generated": "2026-12-18T19:49:42.983Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -259,7 +259,7 @@
    "desc": "",
    "created": "2026-12-10",
    "pushed": "2026-12-18",
-   "pushedAt": "2026-12-18T05:34:35Z",
+   "pushedAt": "2026-12-18T12:58:19Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -272,12 +272,12 @@
    "commit": {
     "msg": "Update dashboard data",
     "date": "2026-12-18",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/6c1b8e4a37a90e257aa61533170fcf33c9effd45"
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/fb065369d991fb7e12c5cd5b589bce9de3bae5b2"
    },
    "ci": {
     "state": "running",
     "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50300053008",
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50375408430",
     "date": "2026-12-18"
    },
    "weeks": [
@@ -511,11 +511,11 @@
   },
   "FengShui": {
    "name": "FengShui",
-   "lang": "HTML",
+   "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-17",
    "pushed": "2026-12-18",
-   "pushedAt": "2026-12-18T06:34:56Z",
+   "pushedAt": "2026-12-18T13:26:17Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -523,12 +523,12 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 1,
+   "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Add floor plan reference image",
+    "msg": "Merge pull request #1 from DrNoisewater/claude/funny-newton-vaq47j",
     "date": "2026-12-18",
-    "url": "https://github.com/DrNoisewater/FengShui/commit/5ccf661207e26406302ad08b1694bf2336fe5547"
+    "url": "https://github.com/DrNoisewater/FengShui/commit/359a59dcb7f81ead4192a4ba3ec1ec1f18c35e07"
    },
    "ci": null,
    "weeks": [
@@ -863,7 +863,7 @@
    "desc": "",
    "created": "2026-12-16",
    "pushed": "2026-12-18",
-   "pushedAt": "2026-12-18T06:01:01Z",
+   "pushedAt": "2026-12-18T16:43:18Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -946,11 +946,11 @@
   },
   "Magnitude": {
    "name": "Magnitude",
-   "lang": "HTML",
+   "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-18",
    "pushed": "2026-12-18",
-   "pushedAt": "2026-12-18T06:05:34Z",
+   "pushedAt": "2026-12-18T17:51:50Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -961,9 +961,9 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Initial commit: Magnitude interactive scale-of-the-universe zoom",
+    "msg": "Science lab: one station at a time, labelled diagrams, tools and experiments (#2)",
     "date": "2026-12-18",
-    "url": "https://github.com/DrNoisewater/Magnitude/commit/086c49c529bff44af9dea2fc99e94ea88fa06be2"
+    "url": "https://github.com/DrNoisewater/Magnitude/commit/a2f6f763a2d469c1a7a0fb4a78c0220a821fe4db"
    },
    "ci": null,
    "weeks": [
