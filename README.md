@@ -19,9 +19,10 @@ Outside requests: Google Fonts (falls back to system fonts) and the public GitHu
 - **Recently pushed** (with the last commit and build status) and **Repos by language**
 - **New on GitHub**: public repos that aren't on the board yet show up here; tap one to add it
 - **Group chips, search** (`/`) and **Arrange by** (group, stage, recent, A–Z)
-- **Tap a tile** to change its stage, set the next step, link repos, add a link and notes, pin it to Focus, or remove it
+- **Tap a tile** to change its stage, set the next step, link repos (by name, `owner/name` or a GitHub link), add a link and notes, rename it or edit its key facts, pin it to Focus, or remove it. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves; closing with unsaved changes asks first (close again to discard)
 - **Previews**: the detail panel shows a live, playable preview for projects on GitHub Pages, and screenshots for the rest. Paste one (Win+Shift+S, then Ctrl+V), drop an image or pick a file; up to 6 per project, saved in this browser. To make a screenshot show on every device, commit it as `shots/<project id>.png` (or `.jpg` / `.webp`), e.g. `shots/stagehand.png`.
 - **+ New project** (`N`) and a light/dark/auto theme switch
+- While the page stays open it picks up new GitHub data on its own (when you come back to the tab, and every few minutes)
 
 ## GitHub data
 
@@ -33,7 +34,9 @@ A scheduled job, **Collect GitHub data** (`.github/workflows/collect.yml`, which
 - the last commit
 - 52 weeks of commit activity
 
-The page reads `data.json`. If it isn't there (for example, when you open `index.html` as a local file), the page falls back to GitHub's public API, then to the `REPOS` table saved in `index.html`.
+The page reads `data.json`; the pill at the top says when that data last changed. If it isn't there (for example, when you open `index.html` as a local file), the page falls back to GitHub's public API, then to the `REPOS` table saved in `index.html`.
+
+Each data commit is itself a push to this repo, so for the dashboard's own repo the job uses the last commit a person made (its date, message, build and weekly activity). Otherwise every run would see a change and commit again. `data.json` is only committed when something real changed.
 
 The job also moves a project's stage forward on its own: a 1.0+ release → Shipped, a 0.x release → Testing, commits in the last 30 days → Building. It never moves a project back, and never changes a stage you picked yourself. Projects that are Building or Testing but haven't had a push in 45 days show up under **Needs attention**, with failing builds, open PRs and issues.
 
@@ -51,7 +54,7 @@ Because this repo is public, `data.json` is public too. Private repos appear wit
 
 ## Data
 
-- Edits are saved in the browser's `localStorage` under `nw-hq-v2`, so each browser or device keeps its own copy. A board saved by the old version (`nw-hq-v1`) is carried over, with the new projects added.
+- Edits are saved in the browser's `localStorage` under `nw-hq-v2`, so each browser or device keeps its own copy. Tabs open in the same browser stay in step. If the browser's storage is full (screenshots take the most room), Save says so instead of losing the edit. A board saved by the old version (`nw-hq-v1`) is carried over, with the new projects added.
 - **Back up or move your board** (at the bottom) copies the board as JSON to paste into another device
 - The starting board is the `SEED` array in `index.html`. Edit it to change what a fresh browser or "Reset to starting board" loads.
 
