@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T05:15:36.143Z",
+ "generated": "2026-12-20T12:34:16.479Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -258,8 +258,8 @@
    "lang": "HTML",
    "desc": "",
    "created": "2026-12-10",
-   "pushed": "2026-12-19",
-   "pushedAt": "2026-12-19T21:27:49Z",
+   "pushed": "2026-12-20",
+   "pushedAt": "2026-12-20T05:15:37Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -271,13 +271,13 @@
    "release": null,
    "commit": {
     "msg": "Update dashboard data",
-    "date": "2026-12-19",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/57a699dcd630f7714efd30e693d401ea1bbe2d88"
+    "date": "2026-12-20",
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/2b6f33d50f1a2823b69376599c1a32675a02a9f1"
    },
    "ci": {
     "state": "running",
     "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50584942849",
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50625735414",
     "date": "2026-12-20"
    },
    "weeks": [
@@ -868,7 +868,7 @@
    "desc": "",
    "created": "2026-12-16",
    "pushed": "2026-12-20",
-   "pushedAt": "2026-12-20T05:11:08Z",
+   "pushedAt": "2026-12-20T05:35:23Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -884,15 +884,15 @@
     "downloads": 0
    },
    "commit": {
-    "msg": "Wake-up alarm: wake people early when traffic means leaving sooner (Android via urgent ntfy, iPhone via a Shortcut that ",
-    "date": "2026-12-18",
-    "url": "https://github.com/DrNoisewater/Headsup/commit/6d754a1bf771f08ab653c4cc6cdb7420860704d8"
+    "msg": "v0.7.0: glanceable notifications, weather icons, evening heads-up (#8)",
+    "date": "2026-12-20",
+    "url": "https://github.com/DrNoisewater/Headsup/commit/d782befae1dfa2f7d69ba5c1fb60eb42468b7b15"
    },
    "ci": {
     "state": "pass",
     "name": "Tests",
-    "url": "https://github.com/DrNoisewater/Headsup/actions/runs/50195557292",
-    "date": "2026-12-18"
+    "url": "https://github.com/DrNoisewater/Headsup/actions/runs/50586268467",
+    "date": "2026-12-20"
    },
    "weeks": [
     0,
