@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T10:50:28.528Z",
+ "generated": "2026-12-21T21:09:17.131Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -427,8 +427,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-08",
-   "pushed": "2026-12-09",
-   "pushedAt": "2026-12-09T20:29:55Z",
+   "pushed": "2026-12-21",
+   "pushedAt": "2026-12-21T18:27:14Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -438,21 +438,21 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v0.3.9",
-    "date": "2026-12-09",
-    "url": "https://github.com/DrNoisewater/Deepfield/releases/tag/v0.3.9",
-    "downloads": 6
+    "tag": "v0.3.10",
+    "date": "2026-12-21",
+    "url": "https://github.com/DrNoisewater/Deepfield/releases/tag/v0.3.10",
+    "downloads": 3
    },
    "commit": {
-    "msg": "Terrain height on Earth, wider imagery, lighter haze near the ground (#9)",
-    "date": "2026-12-09",
-    "url": "https://github.com/DrNoisewater/Deepfield/commit/9c51d55b720907a24139b8b95a9ab27962d48070"
+    "msg": "Cleanup and smoothness pass: lazy planet maps, network robustness, bug fixes (#10)",
+    "date": "2026-12-21",
+    "url": "https://github.com/DrNoisewater/Deepfield/commit/fd7cb68c4f2d7ee694aeed739a73529c8661afc2"
    },
    "ci": {
     "state": "pass",
     "name": "Pages",
-    "url": "https://github.com/DrNoisewater/Deepfield/actions/runs/48398081297",
-    "date": "2026-12-09"
+    "url": "https://github.com/DrNoisewater/Deepfield/actions/runs/50868997701",
+    "date": "2026-12-21"
    },
    "weeks": [
     0,
@@ -954,8 +954,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-18",
-   "pushed": "2026-12-18",
-   "pushedAt": "2026-12-18T17:51:50Z",
+   "pushed": "2026-12-21",
+   "pushedAt": "2026-12-21T18:24:35Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -966,15 +966,15 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Science lab: one station at a time, labelled diagrams, tools and experiments (#2)",
-    "date": "2026-12-18",
-    "url": "https://github.com/DrNoisewater/Magnitude/commit/a2f6f763a2d469c1a7a0fb4a78c0220a821fe4db"
+    "msg": "Polish pass: faster start-up, smoother stage, phone layout and bug fixes (#3)",
+    "date": "2026-12-21",
+    "url": "https://github.com/DrNoisewater/Magnitude/commit/7153c73fa2fec952d5f73ffa085de4e356ecb10b"
    },
    "ci": {
     "state": "pass",
     "name": "pages build and deployment",
-    "url": "https://github.com/DrNoisewater/Magnitude/actions/runs/50428217021",
-    "date": "2026-12-19"
+    "url": "https://github.com/DrNoisewater/Magnitude/actions/runs/50868778224",
+    "date": "2026-12-21"
    },
    "weeks": [
     0,
@@ -1625,8 +1625,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2026-12-20",
-   "pushedAt": "2026-12-20T15:52:08Z",
+   "pushed": "2026-12-21",
+   "pushedAt": "2026-12-21T20:53:12Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1634,7 +1634,7 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 0,
+   "prs": 1,
    "release": {
     "tag": "v4.57.2",
     "date": "2026-12-20",
