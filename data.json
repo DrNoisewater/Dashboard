@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T19:24:14.681Z",
+ "generated": "2026-12-21T00:29:13.393Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -121,8 +121,8 @@
     0,
     0,
     0,
-    1,
-    1,
+    2,
+    0,
     0,
     0,
     0,
@@ -406,8 +406,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -705,8 +705,8 @@
     0,
     0,
     0,
-    2,
-    1,
+    3,
+    0,
     0,
     0,
     0,
@@ -867,8 +867,8 @@
    "lang": "Python",
    "desc": "",
    "created": "2026-12-16",
-   "pushed": "2026-12-20",
-   "pushedAt": "2026-12-20T18:45:33Z",
+   "pushed": "2026-12-21",
+   "pushedAt": "2026-12-21T00:20:05Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -884,15 +884,15 @@
     "downloads": 0
    },
    "commit": {
-    "msg": "v0.7.1: clearer alert icons (icon + one word) (#9)",
-    "date": "2026-12-20",
-    "url": "https://github.com/DrNoisewater/Headsup/commit/d09cef62ea171d3683039c814f46d5296d63bfcc"
+    "msg": "v0.8.0: coloured alert icons, follow-ups replace the first alert, smoother running (#10)",
+    "date": "2026-12-21",
+    "url": "https://github.com/DrNoisewater/Headsup/commit/0c1d2f790aecb674393f81d79831f2f9c2721e4a"
    },
    "ci": {
     "state": "pass",
     "name": "Tests",
-    "url": "https://github.com/DrNoisewater/Headsup/actions/runs/50628240840",
-    "date": "2026-12-20"
+    "url": "https://github.com/DrNoisewater/Headsup/actions/runs/50700145349",
+    "date": "2026-12-21"
    },
    "weeks": [
     0,
@@ -946,7 +946,7 @@
     0,
     0,
     0,
-    10
+    12
    ]
   },
   "Magnitude": {
@@ -1359,8 +1359,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0,
     0,
     0,
@@ -1488,8 +1488,8 @@
     0,
     0,
     0,
-    2,
-    1,
+    3,
+    0,
     0,
     0,
     0,
@@ -1570,8 +1570,8 @@
     0,
     0,
     0,
-    0,
     5,
+    0,
     0,
     0,
     0,
@@ -1697,13 +1697,13 @@
     0,
     0,
     0,
-    7,
-    111,
-    129,
-    58,
+    23,
+    118,
+    132,
+    57,
     149,
-    74,
-    1,
+    49,
+    2,
     6
    ]
   },
@@ -2041,8 +2041,8 @@
     0,
     0,
     0,
-    0,
-    6
+    6,
+    0
    ]
   },
   "Undertone": {
@@ -2122,8 +2122,8 @@
     0,
     0,
     0,
-    1,
-    8,
+    9,
+    0,
     4,
     2,
     3,
@@ -2291,8 +2291,8 @@
     0,
     0,
     0,
-    0,
     6,
+    0,
     0
    ]
   }
