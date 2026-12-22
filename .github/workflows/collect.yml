@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: collect
@@ -30,8 +29,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.NW_TOKEN || github.token }}
           PRIVATE: basic
+      # This push also makes GitHub Pages rebuild the site, so no separate build step is needed
       - name: Commit data.json if it changed
-        id: commit
         run: |
           git add data.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
@@ -42,9 +41,3 @@ jobs:
           pushed=
           for i in 1 2 3; do git push && pushed=1 && break; sleep 5; git pull --rebase; done
           [ -n "$pushed" ] || { echo "::error::Couldn't push data.json"; exit 1; }
-          echo "changed=1" >> "$GITHUB_OUTPUT"
-      - name: Rebuild GitHub Pages
-        if: steps.commit.outputs.changed == '1'
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages not set up yet"
-        env:
-          GH_TOKEN: ${{ github.token }}
