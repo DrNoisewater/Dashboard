@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T21:09:17.131Z",
+ "generated": "2026-12-22T02:43:33.292Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -120,8 +120,8 @@
     0,
     0,
     0,
-    0,
-    2,
+    1,
+    1,
     0,
     0,
     0,
@@ -506,7 +506,7 @@
     0,
     0,
     10,
-    0
+    1
    ]
   },
   "FengShui": {
@@ -704,8 +704,8 @@
     0,
     0,
     0,
-    0,
-    3,
+    1,
+    2,
     0,
     0,
     0,
@@ -854,8 +854,8 @@
     0,
     0,
     0,
-    0,
     4,
+    0,
     0,
     0,
     0,
@@ -946,7 +946,7 @@
     0,
     0,
     0,
-    12
+    13
    ]
   },
   "Magnitude": {
@@ -1028,7 +1028,7 @@
     0,
     0,
     0,
-    3
+    4
    ]
   },
   "MazeRunner": {
@@ -1625,8 +1625,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2026-12-21",
-   "pushedAt": "2026-12-21T20:53:12Z",
+   "pushed": "2026-12-22",
+   "pushedAt": "2026-12-22T02:06:57Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1634,23 +1634,23 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 1,
+   "prs": 0,
    "release": {
-    "tag": "v4.57.2",
-    "date": "2026-12-20",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.57.2",
-    "downloads": 1
+    "tag": "v4.61.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.61.0",
+    "downloads": 2
    },
    "commit": {
-    "msg": "4.57.2: smoother and tidier all round (#102)",
-    "date": "2026-12-20",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/1eb2b1b65329ab349912130318a2feb7f2853e43"
+    "msg": "4.61.0: sheet music, a pianist on the beat, hits you can see, new lyrics, all of it in the headset (#106)",
+    "date": "2026-12-22",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/508ce8796e57db73b88a1ce2885ae9899a43f1ec"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/50645289597",
-    "date": "2026-12-20"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/50946017737",
+    "date": "2026-12-22"
    },
    "weeks": [
     0,
@@ -1696,14 +1696,14 @@
     0,
     0,
     0,
-    0,
-    23,
-    118,
-    132,
-    57,
-    149,
+    1,
+    80,
+    74,
+    123,
+    78,
+    123,
     49,
-    2,
+    5,
     6
    ]
   },
@@ -2124,8 +2124,8 @@
     0,
     9,
     0,
-    4,
-    2,
+    6,
+    0,
     3,
     0,
     0,
