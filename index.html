@@ -79,6 +79,7 @@ h1 em{font-style:normal;color:var(--gold-ink)}
 @keyframes pulse{50%{opacity:.3}}
 .ico{width:16px;height:16px;flex:none}
 @media(max-width:720px){.top{flex-wrap:wrap}.badge{width:58px;height:58px}.badge b{font-size:26px}.tools-r{width:100%;justify-content:flex-start}}
+@media(max-width:480px){.pill .gn{display:none}}
 
 /* ---------- water ---------- */
 .lvl{position:absolute;left:0;right:0;bottom:0;height:0;background:color-mix(in oklab,var(--c) 20%,transparent);transition:height 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -104,7 +105,7 @@ body.modal main .lvl::before,body.modal main .lvl::after,body.modal main .bub,bo
 @media(max-width:420px){.pipe{gap:6px}.stg{padding:9px 10px;min-height:84px}.stg .n{font-size:26px}.stg .l{font-size:12px}}
 
 /* ---------- insight row ---------- */
-.ins{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px}
+.ins{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:28px}
 .ins .panel{padding:16px 18px}
 .ins h2{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .ins h2 small{font:500 12px Inter,sans-serif;color:var(--mute)}
@@ -129,13 +130,13 @@ body.modal main .lvl::before,body.modal main .lvl::after,body.modal main .bub,bo
 .tray .chip{min-height:34px;font-size:13px}
 
 /* ---------- toolbar ---------- */
-.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;margin-top:14px;background:linear-gradient(var(--bg) 70%,transparent)}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:40px;display:inline-flex;gap:8px;align-items:center;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;transition:border-color .15s,background .15s}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 0;margin-top:14px;background:linear-gradient(var(--bg) 70%,transparent)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 11px;min-height:40px;display:inline-flex;gap:7px;align-items:center;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;transition:border-color .15s,background .15s}
 .chip:hover{border-color:var(--line2)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .c{font:500 12px var(--mono);opacity:.6}
 .dot{width:10px;height:10px;border-radius:3px;flex:none}
-.sbox{flex:1 1 110px;position:relative}
+.sbox{flex:1 1 96px;position:relative}
 .sbox svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
 .search{width:100%;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 40px 0 38px;font-size:15px;box-shadow:var(--shadow)}
 .search:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #e3b23c40}
@@ -155,8 +156,8 @@ body.modal main .lvl::before,body.modal main .lvl::after,body.modal main .bub,bo
 .anim .tile{animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 18ms)}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
 .tile:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:color-mix(in oklab,var(--c) 55%,var(--line))}
-.tile .cap{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
-.tile>*:not(.lvl):not(.bub){position:relative}
+.tile .cap{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);z-index:1}
+.tile>*:not(.lvl):not(.bub):not(.cap){position:relative}
 .tile .num{font:500 12px/1 var(--mono);color:var(--mute);display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:6px}
 .pips{display:flex;gap:3px}
 .pips i{width:6px;height:6px;border-radius:50%;background:color-mix(in oklab,var(--c) 18%,var(--line))}
@@ -165,16 +166,19 @@ body.modal main .lvl::before,body.modal main .lvl::after,body.modal main .bub,bo
 .nm{font-weight:600;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
 .st .sep{opacity:.5}
-.flags{display:flex;gap:4px;align-items:center}
-.flag{font:600 9.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 5px;border-radius:5px;background:color-mix(in oklab,var(--c) 14%,var(--card));color:var(--ink)}
+.tile .ft{margin-top:3px;height:19px;gap:4px;font-size:11.5px}   /* kept when empty, so symbols line up across a row */
+.st .lng{overflow:hidden;text-overflow:ellipsis}
+.flags{display:flex;gap:3px;align-items:center;flex:none;margin-left:auto}
+.flag{font:600 9.5px/1 var(--mono);padding:3px 4px;border-radius:5px;background:color-mix(in oklab,var(--c) 14%,var(--card));color:var(--ink);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .flag.live{background:#2fbf7122;color:light-dark(#137a43,#5fd895)}
+.num .live{margin-right:auto}
 .star{color:var(--gold);font-size:13px}
 .tile.shelved{--c:var(--shelf)}
 .tile.shelved .sym,.tile.shelved .nm{opacity:.6}
 .tile.shelved .cap{background:repeating-linear-gradient(135deg,var(--shelf) 0 6px,transparent 6px 10px)}
 .empty{color:var(--mute);padding:28px 0;text-align:center;grid-column:1/-1}
 .note{font-size:13px;color:var(--mute);margin:18px 0 0}
-@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sym{font-size:30px}.nm{font-size:12px}.tile{padding:8px 9px;aspect-ratio:1/1.2}.st .lng,.st .sep,.flags{display:none}.pips i{width:5px;height:5px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sym{font-size:30px}.nm{font-size:12px}.tile{padding:8px 9px;aspect-ratio:1/1.2}.tile .ft,.st .sep,.num .live{display:none}.tile .st{flex-direction:column;align-items:flex-start;gap:0;line-height:1.35}.pips i{width:5px;height:5px}}
 @media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- footer ---------- */
@@ -254,6 +258,7 @@ details.more{margin-top:18px;border-top:1px solid var(--line);font-size:14px}
 .att h2 small{font:500 12px Inter,sans-serif;color:var(--mute)}
 .att ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .att button{display:inline-flex;gap:8px;align-items:center;min-height:36px;padding:0 12px 0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:13px;text-align:left}
+@media(max-width:720px){.att ul{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.att li{flex:none}}
 .att button:hover{border-color:var(--line2)}
 .att .ai{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font:700 11px/1 var(--mono);flex:none;background:var(--card);border:1px solid var(--line);color:var(--mute)}
 .att .ai.fail{background:#e5484d1f;border-color:#e5484d55;color:light-dark(#c4272d,#ff7b80)}
@@ -314,7 +319,7 @@ a.bdg:hover{border-color:var(--line2)}
   <div class="ttl"><h1 id="headline">Noisewater Labs</h1><p class="sub" id="subline"></p></div>
   <div class="tools-r">
     <button class="pill" id="syncBtn" title="Reload repo info from GitHub"><span class="led" id="led"></span><span id="syncTxt">GitHub</span></button>
-    <a class="pill" id="ghLink" href="https://github.com/DrNoisewater" target="_blank" rel="noopener" aria-label="Open GitHub profile"><svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>DrNoisewater</a>
+    <a class="pill" id="ghLink" href="https://github.com/DrNoisewater" target="_blank" rel="noopener" aria-label="Open GitHub profile"><svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="gn">DrNoisewater</span></a>
     <button class="pill" id="themeBtn" aria-label="Switch theme"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 000 12z" fill="currentColor"/></svg><span id="themeTxt">Auto</span></button>
   </div>
 </header>
@@ -323,23 +328,24 @@ a.bdg:hover{border-color:var(--line2)}
   <section class="pipe" id="pipe" aria-label="Projects by stage"></section>
 
   <section class="panel att" id="att" hidden aria-label="Needs attention"></section>
-  <section class="ins" aria-label="GitHub activity">
-    <div class="panel"><h2>Recently pushed <small id="feedNote"></small></h2><ul class="feed" id="feed"></ul></div>
-    <div class="panel"><h2>Repos by language <small id="langNote"></small></h2><div class="langs" id="langs" role="list"></div>
-      <div class="foot" id="totals"></div></div>
-  </section>
+  <section class="sec" id="focusSec" hidden><h2>★ Focus <span class="c" id="focusC"></span></h2><div class="grid" id="focus"></div></section>
   <section class="panel tray" id="tray" hidden aria-label="Repos not on the board"></section>
 
   <nav class="toolbar" id="bar" aria-label="Filters">
     <span id="chips" style="display:contents"></span>
     <label class="sbox"><span class="sr">Search projects</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input class="search" id="q" type="search" placeholder="Search" autocomplete="off"><kbd>/</kbd></label>
-    <label><span class="sr">Arrange by</span><select class="sel" id="sort"><option value="group">By group</option><option value="stage">By stage</option><option value="recent">Recently active</option><option value="name">A–Z</option></select></label>
+    <label><span class="sr">Arrange by</span><select class="sel" id="sort"><option value="group">By group</option><option value="stage">By stage</option><option value="recent">By recent</option><option value="name">A–Z</option></select></label>
     <button class="chip add" id="addBtn">+ New project</button>
   </nav>
 
-  <section class="sec" id="focusSec" hidden><h2>★ Focus <span class="c" id="focusC"></span></h2><div class="grid" id="focus"></div></section>
   <div id="table"></div>
   <p class="note">Stages, next steps and groupings are a starting point — tap any tile to correct them. Your edits stay in this browser; repo dates and languages update from GitHub.</p>
+
+  <section class="ins" aria-label="GitHub activity">
+    <div class="panel"><h2>Recently pushed <small id="feedNote"></small></h2><ul class="feed" id="feed"></ul></div>
+    <div class="panel"><h2>Repos by language <small id="langNote"></small></h2><div class="langs" id="langs" role="list"></div>
+      <div class="foot" id="totals"></div></div>
+  </section>
 
   <footer class="legend" id="legend"></footer>
   <details class="io"><summary>Back up or move your board</summary>
@@ -363,6 +369,12 @@ const lvlOf=s=>s<0?8:LEVEL[s];
 
 /* Repo facts as of 2026-12-10. Public repos refresh live from the GitHub API; private ones keep these values. */
 const REPOS={
+ 'Website':{lang:'Python',created:'2026-12-22',pushed:'2026-12-22',pages:1},
+ 'Magnitude':{lang:'JavaScript',created:'2026-12-18',pushed:'2026-12-21',pages:1},
+ 'tv-dashboard':{lang:'JavaScript',created:'2026-12-13',pushed:'2026-12-21'},
+ 'Headsup':{lang:'Python',created:'2026-12-16',pushed:'2026-12-21'},
+ 'GameNight':{lang:'JavaScript',created:'2026-12-10',pushed:'2026-12-20'},
+ 'FengShui':{lang:'JavaScript',created:'2026-12-17',pushed:'2026-12-18',pages:1},
  'Dashboard':{lang:'HTML',created:'2026-12-10',pushed:'2026-12-10'},
  'Deepfield':{lang:'JavaScript',created:'2026-12-08',pushed:'2026-12-09',pages:1},
  'Glimpse':{lang:'C++',created:'2026-11-16',pushed:'2026-12-09'},
@@ -403,7 +415,7 @@ const SEED=[
  {id:'thermals',sym:'Th',name:'Thermals',cat:'desk',stage:2,repos:['Thermals'],tag:'Lightweight HWiNFO replacement with a corner overlay',facts:['Accurate, easy to run, low performance cost'],next:'',touched:'2026-10-13'},
  {id:'quill',sym:'Ql',name:'Quill',cat:'desk',stage:2,repos:[],tag:'Tray app that silently fixes spelling as you type',facts:['No suggestion popups','Claude-like look'],next:'',touched:'2026-10-22'},
  {id:'atlas',sym:'At',name:'Atlas',cat:'desk',stage:1,repos:['Atlas'],tag:'Drive indexer + backup-coverage checker for your PC',facts:['Every important file in ~two places','Typo-forgiving search that works with Undertone','Suggests copies you approve'],next:'',touched:'2026-12-03'},
- {id:'pizza',sym:'Pz',name:'Pizza SIM',cat:'games',stage:3,repos:['PizzaSim','pizza-sim'],tag:'3D pizzeria management sim — browser, itch.io',facts:['Playtesters: Logan Taylor, Ian McQueen','Free / donate, browser-only','Needs a better name'],next:'Pick a new title; polish and balance pass (a little easier, keep it fun)',touched:'2026-10-21'},
+ {id:'pizza',sym:'Pz',name:'Pizza SIM',cat:'games',stage:3,repos:['PizzaSim','pizza-sim'],tag:'3D pizzeria management sim — browser, itch.io',facts:['Free / donate, browser-only','Needs a better name'],next:'Pick a new title; polish and balance pass (a little easier, keep it fun)',touched:'2026-10-21'},
  {id:'boo',sym:'Bb',name:'Boo & Breakfast',cat:'games',stage:2,repos:['GhostMotel'],tag:'Haunted hotel tycoon for ghost guests — Three.js',facts:['Night-by-night pacing','Time controls, tutorial, finances, staff hiring'],next:'',touched:'2026-12-06'},
  {id:'uptime',sym:'Up',name:'Uptime',cat:'games',stage:2,repos:['Uptime-Game'],tag:'Closet Raspberry Pi to data-center tycoon — Three.js',facts:['Civ-style circuit-board tech tree','Train and release your own AI models','Millennium Prize problems as endgame'],next:'',touched:'2026-12-06'},
  {id:'universe',sym:'Df',name:'Deepfield',cat:'games',stage:2,repos:['Deepfield'],tag:'Interactive 3D map of the known universe — Three.js + Electron',facts:['Smooth zoom from a planet\'s surface to the edge of the observable universe','Real JWST / Hubble / Roman imagery placed on objects','PC app + companion app planned'],next:'',touched:'2026-12-09'},
@@ -427,8 +439,16 @@ const SEED=[
  {id:'sorting',sym:'So',name:'Sorting',cat:'classics',stage:4,repos:['Sorting'],tag:'Sorting algorithms visualised in Unity 6.3',facts:[],next:'',touched:'2026-02-03'},
  {id:'sandsim',sym:'Ss',name:'SandSim',cat:'classics',stage:4,repos:['SandSim'],tag:'2D falling-sand simulation in Unity',facts:[],next:'',touched:'2026-02-03'},
  {id:'life',sym:'Gm',name:'Game of Life',cat:'classics',stage:4,repos:['GameOfLife'],tag:'Conway\'s Game of Life in Unity',facts:[],next:'',touched:'2026-09-19'},
- {id:'maze',sym:'Mz',name:'MazeRunner',cat:'classics',stage:4,repos:['MazeRunner'],tag:'Maze game in Unity',facts:[],next:'',touched:'2026-09-13'}
+ {id:'maze',sym:'Mz',name:'MazeRunner',cat:'classics',stage:4,repos:['MazeRunner'],tag:'Maze game in Unity',facts:[],next:'',touched:'2026-09-13'},
+ {id:'gamenight',sym:'Gn',name:'Game Night',cat:'games',stage:4,repos:['GameNight'],tag:'Tabletop games on the TV, with phones as controllers',facts:['Join with a phone, a keyboard and mouse, or a game controller','Computer opponents in many of the games'],next:'',touched:'2026-12-20'},
+ {id:'website',sym:'We',name:'Website',cat:'tools',stage:4,repos:['Website'],tag:'The Noisewater Labs site, which updates itself every morning',facts:['Collects numbers from every public repo','Checks the page in Chrome before publishing'],next:'',touched:'2026-12-22'},
+ {id:'tvdash',sym:'Tv',name:'TV Dashboard',cat:'tools',stage:4,repos:['tv-dashboard'],tag:'Control every TV in the house from your phone',facts:['Works with LG webOS and Samsung TVs','Remote, apps, inputs, keyboard and messages'],next:'',touched:'2026-12-21'},
+ {id:'headsup',sym:'Hd',name:'Headsup',cat:'tools',stage:3,repos:['Headsup'],tag:'Traffic alerts before you leave the house',facts:['Live traffic from TomTom, push alerts with ntfy','Learns what your normal drive looks like'],next:'',touched:'2026-12-21'},
+ {id:'magnitude',sym:'Mg',name:'Magnitude',cat:'tools',stage:2,repos:['Magnitude'],tag:'Hands-on science lab about the sizes of everything',facts:['From the observable universe down to the Planck length','Made for kids, with more facts for grown-ups'],next:'',touched:'2026-12-21'},
+ {id:'fengshui',sym:'Fg',name:'FengShui',cat:'tools',stage:2,repos:['FengShui'],tag:'3D home planner with a live feng shui score — Three.js',facts:['Dollhouse, floor plan and first-person walkthrough','Drag furniture around and switch layouts'],next:'',touched:'2026-12-18'}
 ];
+// Added to the starting board after people had saved theirs: each joins a saved board once (see migrate)
+const ADDED_V3=['gamenight','website','tvdash','headsup','magnitude','fengshui'];
 const SEED_PINS=['stagehand','universe','uptime','boo'];
 
 const KEY='nw-hq-v2',OLD='nw-hq-v1',GHKEY='nw-gh-v1',THEME='nw-theme';
@@ -439,13 +459,19 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 
 /* ---------- board load + migration ---------- */
-function fresh(){return{v:2,items:clone(SEED),pins:[...SEED_PINS]}}
+function fresh(){return{v:3,items:clone(SEED),pins:[...SEED_PINS]}}
 function migrate(b){
   if(!b||!Array.isArray(b.items))return null;
   b.pins=Array.isArray(b.pins)?b.pins:[];
-  const old=!(b.v>=2);
+  const v=+b.v||1;
   for(const p of b.items){if(!Array.isArray(p.repos)){const s=SEED.find(x=>x.id===p.id);p.repos=s?[...s.repos]:[]}if(!Array.isArray(p.facts))p.facts=[]}
-  if(old){for(const s of SEED)if(!b.items.some(x=>x.id===s.id))b.items.push(clone(s));b.v=2}
+  // Only ever adds. A project you removed stays removed, and one whose repo you already linked isn't added twice
+  if(v<3){
+    const ids=new Set(b.items.map(p=>p.id)),linked=new Set(b.items.flatMap(p=>p.repos.map(n=>String(n).toLowerCase())));
+    for(const s of SEED){const late=ADDED_V3.includes(s.id);
+      if(ids.has(s.id)||(!late&&v>=2)||(late&&s.repos.some(n=>linked.has(n.toLowerCase()))))continue;
+      b.items.push(clone(s))}
+    b.v=3}
   return b;
 }
 let board=migrate(ls.get(KEY))||migrate(ls.get(OLD))||fresh();
@@ -456,7 +482,7 @@ save();
 /* ---------- GitHub data ---------- */
 let gh=ls.get(GHKEY);              // {at, repos:{name:{...}}}
 let syncState='idle';
-const repoMap=()=>{const m={};for(const [k,v] of Object.entries(REPOS))m[k.toLowerCase()]={name:k,...v};if(gh&&gh.repos)for(const [k,v] of Object.entries(gh.repos))m[k.toLowerCase()]={...(m[k.toLowerCase()]||{}),...v};return m};
+const repoMap=()=>{const m={};for(const [k,v] of Object.entries(REPOS))m[k.toLowerCase()]={name:k,...v};if(gh&&gh.repos)for(const [k,v] of Object.entries(gh.repos))m[k.toLowerCase()]={...(m[k.toLowerCase()]||{}),...v,seen:true};return m};
 let RM=repoMap();
 const repo=n=>RM[String(n).toLowerCase()];
 const wait=ms=>typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
@@ -541,11 +567,11 @@ function tile(p,k){
   const bubbles=p.stage===2||p.stage===3?'<span class="bub" style="left:14%"></span><span class="bub"></span><span class="bub"></span><span class="bub"></span>':'';
   return `<button class="tile${p.stage<0?' shelved':''}" style="--c:${catC(p.cat)};--i:${k}" data-id="${esc(p.id)}" aria-label="${esc(p.name)}: ${stageName(p.stage)}${lang?', '+esc(lang):''}${ci&&CI[ci]?', '+CI[ci][1]:''}${rel?', '+esc(rel.tag):''}${last?', active '+ago(last):''}">
   <span class="cap"></span><span class="lvl" ${H(lvlOf(p.stage))}></span>${bubbles}
-  <span class="num"><span>${pad(numOf(p))}</span>${pin?'<span class="star" aria-hidden="true">★</span>':`<span class="pips" aria-hidden="true">${p.stage<0?'':pips}</span>`}</span>
+  <span class="num"><span>${pad(numOf(p))}</span>${live?'<span class="flag live">Live</span>':''}${pin?'<span class="star" aria-hidden="true">★</span>':`<span class="pips" aria-hidden="true">${p.stage<0?'':pips}</span>`}</span>
   <span class="sym">${esc(p.sym)}</span>
   <span class="nm">${esc(p.name)}</span>
   <span class="st"><span>${stageName(p.stage)}</span>${last?`<span class="sep">·</span><span>${ago(last)}</span>`:''}</span>
-  <span class="st" style="margin-top:3px"><span class="lng">${esc(lang||(p.repos.length?'':'no repo'))}</span><span class="flags" style="margin-left:auto">${ciDot(ci)}${rel?`<span class="flag">${esc(String(rel.tag).slice(0,9))}</span>`:''}${live?'<span class="flag live">Live</span>':''}</span></span>
+  <span class="st ft"><span class="lng">${esc(lang||(p.repos.length?'':'no repo'))}</span><span class="flags">${ciDot(ci)}${rel?`<span class="flag">${esc(rel.tag)}</span>`:''}</span></span>
   </button>`;
 }
 const matches=p=>{if(fCat!=='all'&&p.cat!==fCat)return false;if(fStage!==null&&p.stage!==fStage)return false;
@@ -595,7 +621,8 @@ function renderTop(){
     if(r.ci&&r.ci.state==='fail')att.push([0,`<button data-open="${id}" data-repo="${rn}"><span class="ai fail">✕</span>${rn} build failing</button>`]);
     if(r.prs)att.push([1,`<button data-open="${id}" data-repo="${rn}"><span class="ai">⇄</span>${r.prs} open PR${r.prs>1?'s':''} on ${rn}</button>`]);
     if(r.issues)att.push([2,`<button data-open="${id}" data-repo="${rn}"><span class="ai">!</span>${r.issues} open issue${r.issues>1?'s':''} on ${rn}</button>`])}
-  for(const p of items)if((p.stage===2||p.stage===3)&&p.repos.length){const l=lastOf(p);if(l&&days(l)>45)att.push([3,`<button data-open="${esc(p.id)}"><span class="ai quiet">z</span>${esc(p.name)} quiet for ${ago(l).replace(' ago','')}</button>`])}
+  // "Quiet" needs current dates: a private repo the job can't see only has the date saved in this file
+  for(const p of items)if((p.stage===2||p.stage===3)&&p.repos.length&&p.repos.every(n=>repo(n)?.seen)){const l=lastOf(p);if(l&&days(l)>45)att.push([3,`<button data-open="${esc(p.id)}"><span class="ai quiet">z</span>${esc(p.name)} quiet for ${ago(l).replace(' ago','')}</button>`])}
   att.sort((a,b)=>a[0]-b[0]);
   $('att').hidden=!att.length;
   $('att').innerHTML=`<h2>Needs attention <small>${att.length} item${att.length===1?'':'s'}</small></h2><ul>${att.slice(0,12).map(x=>`<li>${x[1]}</li>`).join('')}</ul>`;
@@ -624,7 +651,7 @@ function renderTable(){
   $('table').innerHTML=html;
 
   const pins=items.filter(p=>board.pins.includes(p.id));
-  $('focusSec').hidden=!pins.length||fStage!==null||!!q||fCat!=='all';
+  $('focusSec').hidden=!pins.length;   // it sits above the filters, so it stays put while they change
   $('focusC').textContent=pins.length;
   $('focus').innerHTML=pins.map((p,i)=>tile(p,i)).join('');
 }
@@ -799,7 +826,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='clearF'){fCat='all';fStage=null;q='';$('q').value='';render(true)}
 });
 function adopt(n){const r=repo(n)||{name:n};const nm=r.name.replace(/[-_]v?\d[\d.]*$/,'').replace(/[-_]/g,' ');open(null,{name:nm,repos:[r.name],tag:r.desc&&r.desc!==r.name?r.desc:'',stage:2,cat:/HTML|JavaScript|TypeScript|Go|Python/.test(r.lang)?'tools':'desk'})}
-$('q').addEventListener('input',e=>{q=e.target.value.trim();renderTable()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();renderTable();if(q&&$('bar').getBoundingClientRect().top>innerHeight*.35)$('bar').scrollIntoView({block:'start'})});
 $('q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';q='';renderTable();e.target.blur()}});
 $('sort').onchange=e=>{sortBy=e.target.value;ls.set('nw-sort',sortBy);render(true)};
 $('addBtn').onclick=()=>open(null);

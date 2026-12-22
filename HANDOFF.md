@@ -2,6 +2,17 @@
 
 Short notes for the next session. Older history goes in git log, not here.
 
+## 2026-12-22: projects first
+
+- Order is now stages, alerts, Focus, filters, projects, then activity and languages. Focus sits above the filters, so it no longer hides while filtering or searching.
+- Tiles: the "Live" flag moved to the top row (it collided with the version), the bottom row keeps its height when empty, and phones show stage and date on two lines.
+- Added GameNight, Website, tv-dashboard, Headsup, Magnitude and FengShui to `SEED`. Boards are now `v:3`: `migrate` adds those six once to a saved board, and skips any whose repo is already linked. To add more later, use a new list and version the same way.
+- "Quiet" alerts need dates from GitHub for every linked repo. Private repos only have the dates saved in `REPOS`, which go stale.
+- `collect.yml`: removed the "Rebuild GitHub Pages" step. The data push already triggers a build, so each update was building twice and cancelling one.
+- `SEED` is public: keep people's names out of it. Two playtesters' names were removed, but are still in git history.
+
+**Next:** bigger Focus cards (screenshot, next step, activity), a year-of-commits chart in place of languages, alerts that link straight to the PR or build and can be snoozed, the board saved to a private repo so every device matches, and a "what changed this week" view.
+
 ## 2026-12-20: polish pass
 
 **Collector (`scripts/collect.mjs`, `collect.yml`)**
