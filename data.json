@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:26:02.466Z",
+ "generated": "2026-12-22T21:22:50.243Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -176,8 +176,8 @@
    "lang": "Go",
    "desc": "",
    "created": "2026-12-03",
-   "pushed": "2026-12-03",
-   "pushedAt": "2026-12-03T17:58:58Z",
+   "pushed": "2026-12-22",
+   "pushedAt": "2026-12-22T21:06:02Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -185,8 +185,13 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 5,
-   "release": null,
+   "prs": 4,
+   "release": {
+    "tag": "v0.5.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.5.0",
+    "downloads": 5
+   },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
     "date": "2026-12-03",
@@ -258,8 +263,8 @@
    "lang": "HTML",
    "desc": "",
    "created": "2026-12-10",
-   "pushed": "2026-12-20",
-   "pushedAt": "2026-12-20T18:35:32Z",
+   "pushed": "2026-12-22",
+   "pushedAt": "2026-12-22T21:22:35Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -270,15 +275,15 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Polish pass: stop the data commit loop, smoother page, safer edits (#1)",
-    "date": "2026-12-20",
-    "url": "https://github.com/DrNoisewater/Dashboard/commit/4edf41f15a8cda53633a59c8f1329c1f1d751cb5"
+    "msg": "Projects first: new page order, tidier tiles, six missing projects (#2)",
+    "date": "2026-12-22",
+    "url": "https://github.com/DrNoisewater/Dashboard/commit/b8186e1b14d3fd0c69481f04a829f09a05479d7d"
    },
    "ci": {
-    "state": "pass",
-    "name": "Collect GitHub data",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/50664035089",
-    "date": "2026-12-20"
+    "state": "running",
+    "name": "pages build and deployment",
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/51173282555",
+    "date": "2026-12-22"
    },
    "weeks": [
     0,
@@ -332,7 +337,7 @@
     0,
     3,
     0,
-    1
+    2
    ]
   },
   "DealNight-v1.0.0": {
@@ -1626,7 +1631,7 @@
    "desc": "",
    "created": "2026-10-26",
    "pushed": "2026-12-22",
-   "pushedAt": "2026-12-22T18:07:30Z",
+   "pushedAt": "2026-12-22T19:57:10Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -2298,11 +2303,11 @@
   },
   "Website": {
    "name": "Website",
-   "lang": "Python",
+   "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-22",
    "pushed": "2026-12-22",
-   "pushedAt": "2026-12-22T19:25:38Z",
+   "pushedAt": "2026-12-22T19:48:23Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -2313,14 +2318,14 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Merge pull request #4 from DrNoisewater/claude/determined-meitner-p33ixs",
+    "msg": "Merge pull request #6 from DrNoisewater/claude/determined-meitner-p33ixs",
     "date": "2026-12-22",
-    "url": "https://github.com/DrNoisewater/Website/commit/a6ae005fb2459e224a6cbf4afcfb9f0c083fcc76"
+    "url": "https://github.com/DrNoisewater/Website/commit/d1c371a358df6372487c02a36e3994036b8a5d15"
    },
    "ci": {
-    "state": "running",
+    "state": "pass",
     "name": "Site",
-    "url": "https://github.com/DrNoisewater/Website/actions/runs/51148647807",
+    "url": "https://github.com/DrNoisewater/Website/actions/runs/51153450457",
     "date": "2026-12-22"
    },
    "weeks": [
