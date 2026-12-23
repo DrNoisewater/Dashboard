@@ -1,7 +1,94 @@
 {
- "generated": "2026-12-23T10:22:22.485Z",
+ "generated": "2026-12-23T19:06:38.270Z",
  "user": "DrNoisewater",
  "repos": {
+  "3DSand": {
+   "name": "3DSand",
+   "lang": "JavaScript",
+   "desc": "",
+   "created": "2026-12-23",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T14:38:43Z",
+   "stars": 0,
+   "pages": 0,
+   "home": "",
+   "priv": 0,
+   "fork": 0,
+   "archived": 0,
+   "issues": 0,
+   "prs": 1,
+   "release": {
+    "tag": "v1.0.1",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/3DSand/releases/tag/v1.0.1",
+    "downloads": 5
+   },
+   "commit": {
+    "msg": "3D Sand: the sand tank as a Windows app, with automatic tests, releases and updates",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/3DSand/commit/e8a086df1ab0e417bc3e0554153079763f3a4403"
+   },
+   "ci": {
+    "state": "fail",
+    "name": "Check and release",
+    "url": "https://github.com/DrNoisewater/3DSand/actions/runs/51357406680",
+    "date": "2026-12-23"
+   },
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
   "Atlas": {
    "name": "Atlas",
    "lang": "Python",
@@ -1718,7 +1805,7 @@
    "desc": "",
    "created": "2026-10-26",
    "pushed": "2026-12-23",
-   "pushedAt": "2026-12-23T10:16:05Z",
+   "pushedAt": "2026-12-23T18:39:44Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1728,20 +1815,20 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v4.63.0",
+    "tag": "v4.64.0",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.63.0",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.64.0",
     "downloads": 2
    },
    "commit": {
-    "msg": "4.63.0: sheet music shows again, search and coming back in VR, the program's own icon (#109)",
+    "msg": "4.64.0: an app for the Quest 3 (#112)",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/7f5069441e7a4badc8ce9e97fee6a71d4154e031"
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/630ae4a1265f882e8633bf7f919b3efb34538fd6"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51232511700",
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51407244773",
     "date": "2026-12-23"
    },
    "weeks": [
@@ -2061,7 +2148,7 @@
    "desc": "",
    "created": "2026-12-13",
    "pushed": "2026-12-23",
-   "pushedAt": "2026-12-23T05:54:58Z",
+   "pushedAt": "2026-12-23T14:26:06Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -2071,9 +2158,9 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v1.0.8",
+    "tag": "v1.0.9",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/tv-dashboard/releases/tag/v1.0.8",
+    "url": "https://github.com/DrNoisewater/tv-dashboard/releases/tag/v1.0.9",
     "downloads": 0
    },
    "commit": {
@@ -2393,8 +2480,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-22",
-   "pushed": "2026-12-22",
-   "pushedAt": "2026-12-22T19:48:23Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T18:37:00Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -2405,15 +2492,15 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Merge pull request #6 from DrNoisewater/claude/determined-meitner-p33ixs",
-    "date": "2026-12-22",
-    "url": "https://github.com/DrNoisewater/Website/commit/d1c371a358df6372487c02a36e3994036b8a5d15"
+    "msg": "Merge pull request #8 from DrNoisewater/claude/pensive-pasteur-j95jxb",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Website/commit/afe2e461505f01f622cc1cbf29eeff8824e23b01"
    },
    "ci": {
     "state": "pass",
     "name": "Site",
-    "url": "https://github.com/DrNoisewater/Website/actions/runs/51153450457",
-    "date": "2026-12-22"
+    "url": "https://github.com/DrNoisewater/Website/actions/runs/51395392650",
+    "date": "2026-12-23"
    },
    "weeks": [
     0,
