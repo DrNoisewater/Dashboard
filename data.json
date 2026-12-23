@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:22:50.243Z",
+ "generated": "2026-12-23T01:28:02.009Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -7,8 +7,8 @@
    "lang": "Python",
    "desc": "",
    "created": "2026-12-03",
-   "pushed": "2026-12-03",
-   "pushedAt": "2026-12-03T17:28:58Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T01:13:06Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -18,21 +18,21 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v0.1.0",
-    "date": "2026-12-03",
-    "url": "https://github.com/DrNoisewater/Atlas/releases/tag/v0.1.0",
-    "downloads": 2
+    "tag": "v0.1.1",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Atlas/releases/tag/v0.1.1",
+    "downloads": 0
    },
    "commit": {
-    "msg": "Add Atlas source, self-update from GitHub Releases, auto-merge and auto-release workflows (#1)",
-    "date": "2026-12-03",
-    "url": "https://github.com/DrNoisewater/Atlas/commit/1eaf75b00e6e42951fe9853dd2535785235b8413"
+    "msg": "One-button backup, same-file matching and Organize, plus safety fixes (#2)",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Atlas/commit/0398148c55565990b4a5e3c6f8e4053f67179d6a"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Atlas/actions/runs/47162735879",
-    "date": "2026-12-03"
+    "url": "https://github.com/DrNoisewater/Atlas/actions/runs/51215947930",
+    "date": "2026-12-23"
    },
    "weeks": [
     0,
@@ -190,7 +190,7 @@
     "tag": "v0.5.0",
     "date": "2026-12-22",
     "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.5.0",
-    "downloads": 5
+    "downloads": 6
    },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
@@ -280,9 +280,9 @@
     "url": "https://github.com/DrNoisewater/Dashboard/commit/b8186e1b14d3fd0c69481f04a829f09a05479d7d"
    },
    "ci": {
-    "state": "running",
-    "name": "pages build and deployment",
-    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/51173282555",
+    "state": "pass",
+    "name": "Collect GitHub data",
+    "url": "https://github.com/DrNoisewater/Dashboard/actions/runs/51173285513",
     "date": "2026-12-22"
    },
    "weeks": [
@@ -456,8 +456,8 @@
    "ci": {
     "state": "pass",
     "name": "Pages",
-    "url": "https://github.com/DrNoisewater/Deepfield/actions/runs/50868997701",
-    "date": "2026-12-21"
+    "url": "https://github.com/DrNoisewater/Deepfield/actions/runs/51217837464",
+    "date": "2026-12-23"
    },
    "weeks": [
     0,
@@ -509,8 +509,8 @@
     0,
     0,
     0,
-    0,
-    10,
+    6,
+    4,
     1
    ]
   },
@@ -709,8 +709,8 @@
     0,
     0,
     0,
-    1,
     2,
+    1,
     0,
     0,
     0,
@@ -959,8 +959,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-18",
-   "pushed": "2026-12-21",
-   "pushedAt": "2026-12-21T18:24:35Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T00:06:15Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -971,15 +971,15 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Polish pass: faster start-up, smoother stage, phone layout and bug fixes (#3)",
-    "date": "2026-12-21",
-    "url": "https://github.com/DrNoisewater/Magnitude/commit/7153c73fa2fec952d5f73ffa085de4e356ecb10b"
+    "msg": "Turn the front page into a true-scale flight through real pictures (#5)",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Magnitude/commit/bbae3181581ff8184534946ff4aa0d12a25b8782"
    },
    "ci": {
     "state": "pass",
     "name": "pages build and deployment",
-    "url": "https://github.com/DrNoisewater/Magnitude/actions/runs/50868778224",
-    "date": "2026-12-21"
+    "url": "https://github.com/DrNoisewater/Magnitude/actions/runs/51204552594",
+    "date": "2026-12-23"
    },
    "weeks": [
     0,
@@ -1033,7 +1033,7 @@
     0,
     0,
     0,
-    4
+    5
    ]
   },
   "MazeRunner": {
@@ -1451,8 +1451,8 @@
     0,
     1,
     0,
-    0,
     20,
+    0,
     0,
     0,
     0,
@@ -1460,6 +1460,26 @@
     0,
     0
    ]
+  },
+  "RubeWorks": {
+   "name": "RubeWorks",
+   "lang": "",
+   "desc": "",
+   "created": "2026-12-23",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T01:08:17Z",
+   "stars": 0,
+   "pages": 0,
+   "home": "",
+   "priv": 0,
+   "fork": 0,
+   "archived": 0,
+   "issues": 0,
+   "prs": 0,
+   "release": null,
+   "commit": null,
+   "ci": null,
+   "weeks": []
   },
   "SandSim": {
    "name": "SandSim",
@@ -1492,8 +1512,8 @@
     0,
     0,
     0,
-    0,
-    3,
+    2,
+    1,
     0,
     0,
     0,
@@ -1639,7 +1659,7 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 0,
+   "prs": 1,
    "release": {
     "tag": "v4.62.0",
     "date": "2026-12-22",
@@ -1702,14 +1722,14 @@
     0,
     0,
     1,
-    80,
-    74,
-    123,
-    78,
-    123,
-    49,
-    5,
-    6
+    93,
+    61,
+    143,
+    98,
+    85,
+    48,
+    4,
+    8
    ]
   },
   "Stagehand-Experimental": {
@@ -2055,8 +2075,8 @@
    "lang": "TypeScript",
    "desc": "",
    "created": "2026-10-28",
-   "pushed": "2026-11-24",
-   "pushedAt": "2026-11-24T21:31:04Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T01:25:51Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -2066,21 +2086,21 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v1.5.0",
-    "date": "2026-11-24",
-    "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.5.0",
-    "downloads": 17
+    "tag": "v1.7.0",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.7.0",
+    "downloads": 0
    },
    "commit": {
-    "msg": "Merge pull request #7 from DrNoisewater/claude/pensive-goldberg-k6f6gk",
-    "date": "2026-11-24",
-    "url": "https://github.com/DrNoisewater/Undertone/commit/cddb808140ade55d228fe5890776d5c3c7a9c9cd"
+    "msg": "Merge pull request #10 from DrNoisewater/claude/hopeful-heisenberg-mf85eu",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Undertone/commit/f3033d58a5622f7469e3a1637ebf851695de8e7e"
    },
    "ci": {
     "state": "pass",
     "name": "Release (Windows)",
-    "url": "https://github.com/DrNoisewater/Undertone/actions/runs/45491479888",
-    "date": "2026-11-24"
+    "url": "https://github.com/DrNoisewater/Undertone/actions/runs/51217878498",
+    "date": "2026-12-23"
    },
    "weeks": [
     0,
@@ -2128,13 +2148,13 @@
     0,
     0,
     9,
-    0,
-    6,
-    0,
+    4,
+    2,
     3,
     0,
     0,
-    0
+    0,
+    7
    ]
   },
   "UnityWordle": {
@@ -2380,7 +2400,7 @@
     0,
     0,
     0,
-    0
+    21
    ]
   }
  }
