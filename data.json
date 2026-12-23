@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T01:28:02.009Z",
+ "generated": "2026-12-23T10:22:22.485Z",
  "user": "DrNoisewater",
  "repos": {
   "Atlas": {
@@ -8,7 +8,7 @@
    "desc": "",
    "created": "2026-12-03",
    "pushed": "2026-12-23",
-   "pushedAt": "2026-12-23T01:13:06Z",
+   "pushedAt": "2026-12-23T02:04:31Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -18,20 +18,20 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v0.1.1",
+    "tag": "v0.1.2",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Atlas/releases/tag/v0.1.1",
-    "downloads": 0
+    "url": "https://github.com/DrNoisewater/Atlas/releases/tag/v0.1.2",
+    "downloads": 2
    },
    "commit": {
-    "msg": "One-button backup, same-file matching and Organize, plus safety fixes (#2)",
+    "msg": "Update check: retry through Windows networking and show what went wrong (#3)",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Atlas/commit/0398148c55565990b4a5e3c6f8e4053f67179d6a"
+    "url": "https://github.com/DrNoisewater/Atlas/commit/ca04b960bece827327c6f3830298b438fe721c63"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Atlas/actions/runs/51215947930",
+    "url": "https://github.com/DrNoisewater/Atlas/actions/runs/51224281522",
     "date": "2026-12-23"
    },
    "weeks": [
@@ -519,8 +519,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-17",
-   "pushed": "2026-12-18",
-   "pushedAt": "2026-12-18T13:26:17Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T01:52:49Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -1463,11 +1463,11 @@
   },
   "RubeWorks": {
    "name": "RubeWorks",
-   "lang": "",
+   "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-23",
    "pushed": "2026-12-23",
-   "pushedAt": "2026-12-23T01:08:17Z",
+   "pushedAt": "2026-12-23T01:41:48Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -1476,10 +1476,77 @@
    "archived": 0,
    "issues": 0,
    "prs": 0,
-   "release": null,
-   "commit": null,
-   "ci": null,
-   "weeks": []
+   "release": {
+    "tag": "v1.0.2",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/RubeWorks/releases/tag/v1.0.2",
+    "downloads": 6
+   },
+   "commit": {
+    "msg": "Rube Works: the game, a Windows app that updates itself, and automatic releases",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/RubeWorks/commit/5b9a03b213b338243f7f2ffc648096108a93a8a6"
+   },
+   "ci": {
+    "state": "pass",
+    "name": "Check and release",
+    "url": "https://github.com/DrNoisewater/RubeWorks/actions/runs/51220177751",
+    "date": "2026-12-23"
+   },
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "SandSim": {
    "name": "SandSim",
@@ -1650,8 +1717,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2026-12-22",
-   "pushedAt": "2026-12-22T19:57:10Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T10:16:05Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1659,23 +1726,23 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 1,
+   "prs": 0,
    "release": {
-    "tag": "v4.62.0",
-    "date": "2026-12-22",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.62.0",
+    "tag": "v4.63.0",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.63.0",
     "downloads": 2
    },
    "commit": {
-    "msg": "4.62.0: saved piano parts, the Ghost Piano, one instrument button, a mixer, notes locked to the real piano (#107)",
-    "date": "2026-12-22",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/3bc80a568185194c7928c27ab0096dde1de37e7f"
+    "msg": "4.63.0: sheet music shows again, search and coming back in VR, the program's own icon (#109)",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/7f5069441e7a4badc8ce9e97fee6a71d4154e031"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51047366671",
-    "date": "2026-12-22"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51232511700",
+    "date": "2026-12-23"
    },
    "weeks": [
     0,
@@ -1993,8 +2060,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-13",
-   "pushed": "2026-12-21",
-   "pushedAt": "2026-12-21T02:32:38Z",
+   "pushed": "2026-12-23",
+   "pushedAt": "2026-12-23T05:54:58Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -2004,9 +2071,9 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v1.0.7",
-    "date": "2026-12-21",
-    "url": "https://github.com/DrNoisewater/tv-dashboard/releases/tag/v1.0.7",
+    "tag": "v1.0.8",
+    "date": "2026-12-23",
+    "url": "https://github.com/DrNoisewater/tv-dashboard/releases/tag/v1.0.8",
     "downloads": 0
    },
    "commit": {
@@ -2076,7 +2143,7 @@
    "desc": "",
    "created": "2026-10-28",
    "pushed": "2026-12-23",
-   "pushedAt": "2026-12-23T01:25:51Z",
+   "pushedAt": "2026-12-23T02:04:00Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -2086,20 +2153,20 @@
    "issues": 0,
    "prs": 0,
    "release": {
-    "tag": "v1.7.0",
+    "tag": "v1.7.1",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.7.0",
-    "downloads": 0
+    "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.7.1",
+    "downloads": 8
    },
    "commit": {
-    "msg": "Merge pull request #10 from DrNoisewater/claude/hopeful-heisenberg-mf85eu",
+    "msg": "Merge pull request #11 from DrNoisewater/claude/hopeful-heisenberg-mf85eu",
     "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Undertone/commit/f3033d58a5622f7469e3a1637ebf851695de8e7e"
+    "url": "https://github.com/DrNoisewater/Undertone/commit/2adaef7fd1b84a928d9036a629bf9e4e317b221c"
    },
    "ci": {
     "state": "pass",
     "name": "Release (Windows)",
-    "url": "https://github.com/DrNoisewater/Undertone/actions/runs/51217878498",
+    "url": "https://github.com/DrNoisewater/Undertone/actions/runs/51223902407",
     "date": "2026-12-23"
    },
    "weeks": [
