@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T18:55:00.371Z",
+ "generated": "2026-12-25T01:26:32.168Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -170,8 +170,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0,
     2
    ]
@@ -339,8 +339,8 @@
     0,
     0,
     0,
-    0,
     5,
+    0,
     0,
     0
    ]
@@ -509,8 +509,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0
    ]
   },
@@ -760,8 +760,8 @@
     0,
     0,
     0,
-    0,
     3,
+    0,
     0
    ]
   },
@@ -1037,8 +1037,8 @@
     0,
     0,
     0,
-    3,
-    10
+    7,
+    6
    ]
   },
   "Magnitude": {
@@ -1467,7 +1467,7 @@
    "desc": "",
    "created": "2026-12-24",
    "pushed": "2026-12-24",
-   "pushedAt": "2026-12-24T18:21:27Z",
+   "pushedAt": "2026-12-24T23:26:52Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -1540,7 +1540,7 @@
     0,
     0,
     0,
-    0
+    2
    ]
   },
   "Remedy": {
@@ -1886,8 +1886,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2026-12-24",
-   "pushedAt": "2026-12-24T18:24:04Z",
+   "pushed": "2026-12-25",
+   "pushedAt": "2026-12-25T01:24:18Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1897,21 +1897,21 @@
    "issues": 0,
    "prs": 1,
    "release": {
-    "tag": "v4.64.0",
-    "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.64.0",
-    "downloads": 4
+    "tag": "v4.65.0",
+    "date": "2026-12-24",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.65.0",
+    "downloads": 3
    },
    "commit": {
-    "msg": "4.64.0: an app for the Quest 3 (#112)",
-    "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/630ae4a1265f882e8633bf7f919b3efb34538fd6"
+    "msg": "4.65.0: drums on the highway, and the ocarina (#114)",
+    "date": "2026-12-24",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/3e17bae0e29665804e00fcbddd2f602775d7fe20"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51407244773",
-    "date": "2026-12-23"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51666007142",
+    "date": "2026-12-24"
    },
    "weeks": [
     0,
@@ -1958,14 +1958,14 @@
     0,
     0,
     7,
-    100,
-    55,
-    143,
+    109,
+    64,
+    125,
     147,
-    40,
-    37,
+    62,
+    15,
     6,
-    11
+    12
    ]
   },
   "Stagehand-Experimental": {
@@ -2096,8 +2096,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -2325,7 +2325,7 @@
     "tag": "v1.7.1",
     "date": "2026-12-23",
     "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.7.1",
-    "downloads": 8
+    "downloads": 9
    },
    "commit": {
     "msg": "Merge pull request #11 from DrNoisewater/claude/hopeful-heisenberg-mf85eu",
@@ -2641,7 +2641,7 @@
     0,
     0,
     0,
-    55
+    56
    ]
   }
  }
