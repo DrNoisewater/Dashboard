@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T01:17:47.682Z",
+ "generated": "2026-12-26T10:15:11.604Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -1900,7 +1900,7 @@
     "tag": "v4.66.1",
     "date": "2026-12-25",
     "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.66.1",
-    "downloads": 3
+    "downloads": 4
    },
    "commit": {
     "msg": "4.66.1: a headset you're not using leaves the song alone (#117)",
@@ -2325,7 +2325,7 @@
     "tag": "v1.7.1",
     "date": "2026-12-23",
     "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.7.1",
-    "downloads": 9
+    "downloads": 10
    },
    "commit": {
     "msg": "Merge pull request #11 from DrNoisewater/claude/hopeful-heisenberg-mf85eu",
