@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T05:57:48.996Z",
+ "generated": "2026-12-27T13:34:44.040Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -1900,7 +1900,7 @@
     "tag": "v4.66.2",
     "date": "2026-12-26",
     "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.66.2",
-    "downloads": 3
+    "downloads": 4
    },
    "commit": {
     "msg": "4.66.2: the Quest app draws again, and says so when an update doesn’t work (#118)",
