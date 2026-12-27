@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T17:43:59.057Z",
+ "generated": "2026-12-27T05:57:48.996Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -421,10 +421,10 @@
     0,
     0,
     0,
-    0,
     3,
     0,
-    2
+    2,
+    0
    ]
   },
   "DealNight-v1.0.0": {
@@ -886,7 +886,7 @@
     "tag": "v0.6.0",
     "date": "2026-12-09",
     "url": "https://github.com/DrNoisewater/Glimpse/releases/tag/v0.6.0",
-    "downloads": 3
+    "downloads": 4
    },
    "commit": {
     "msg": "Fix capture-exclusion error when recording starts (0.3.1)",
@@ -1274,8 +1274,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -1466,8 +1466,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-24",
-   "pushed": "2026-12-24",
-   "pushedAt": "2026-12-24T23:26:52Z",
+   "pushed": "2026-12-27",
+   "pushedAt": "2026-12-27T05:22:34Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -1478,15 +1478,15 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Tests wait for the drawer to stop moving, so slow computers pass too",
-    "date": "2026-12-24",
-    "url": "https://github.com/DrNoisewater/PuzzleBox/commit/b42a27f89e98d3ec520cccf963bf9ac3cb9c3fdb"
+    "msg": "Merge pull request #1 from DrNoisewater/claude/clever-knuth-uk3sr9",
+    "date": "2026-12-27",
+    "url": "https://github.com/DrNoisewater/PuzzleBox/commit/77879120122db88cb60d0c66ea7f39a92e63f690"
    },
    "ci": {
     "state": "pass",
     "name": "Check the game",
-    "url": "https://github.com/DrNoisewater/PuzzleBox/actions/runs/51519247797",
-    "date": "2026-12-24"
+    "url": "https://github.com/DrNoisewater/PuzzleBox/actions/runs/52057520199",
+    "date": "2026-12-27"
    },
    "weeks": [
     0,
@@ -1540,7 +1540,7 @@
     0,
     0,
     0,
-    2
+    4
    ]
   },
   "Remedy": {
@@ -1886,8 +1886,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2026-12-25",
-   "pushedAt": "2026-12-25T17:41:29Z",
+   "pushed": "2026-12-27",
+   "pushedAt": "2026-12-27T03:34:00Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1897,21 +1897,21 @@
    "issues": 0,
    "prs": 1,
    "release": {
-    "tag": "v4.66.1",
-    "date": "2026-12-25",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.66.1",
-    "downloads": 4
+    "tag": "v4.66.2",
+    "date": "2026-12-26",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.66.2",
+    "downloads": 3
    },
    "commit": {
-    "msg": "4.66.1: a headset you're not using leaves the song alone (#117)",
-    "date": "2026-12-25",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/923b9236faaf7036f24be1ec08403addf144c4f5"
+    "msg": "4.66.2: the Quest app draws again, and says so when an update doesn’t work (#118)",
+    "date": "2026-12-26",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/88775030005ddd64d991b43756e8788ae0c1b6e6"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/51822033191",
-    "date": "2026-12-25"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52023208715",
+    "date": "2026-12-26"
    },
    "weeks": [
     0,
@@ -1959,13 +1959,13 @@
     0,
     7,
     111,
-    104,
-    83,
-    147,
+    129,
+    58,
+    149,
     74,
-    3,
+    1,
     6,
-    15
+    16
    ]
   },
   "Stagehand-Experimental": {
@@ -2562,8 +2562,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-22",
-   "pushed": "2026-12-26",
-   "pushedAt": "2026-12-26T16:40:06Z",
+   "pushed": "2026-12-27",
+   "pushedAt": "2026-12-27T03:26:40Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -2580,14 +2580,14 @@
    },
    "commit": {
     "msg": "Update numbers and pictures",
-    "date": "2026-12-26",
-    "url": "https://github.com/DrNoisewater/Website/commit/027c584e2583285704372ba48aa9b62c2d1205f8"
+    "date": "2026-12-27",
+    "url": "https://github.com/DrNoisewater/Website/commit/e010d1bafd0fb53ac42120f058a8d1d87c1360be"
    },
    "ci": {
     "state": "pass",
     "name": "Site",
-    "url": "https://github.com/DrNoisewater/Website/actions/runs/51976607197",
-    "date": "2026-12-26"
+    "url": "https://github.com/DrNoisewater/Website/actions/runs/52050341335",
+    "date": "2026-12-27"
    },
    "weeks": [
     0,
@@ -2641,7 +2641,7 @@
     0,
     0,
     0,
-    57
+    63
    ]
   }
  }
