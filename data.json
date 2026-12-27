@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T13:34:44.040Z",
+ "generated": "2026-12-27T19:52:01.779Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -1467,7 +1467,7 @@
    "desc": "",
    "created": "2026-12-24",
    "pushed": "2026-12-27",
-   "pushedAt": "2026-12-27T05:22:34Z",
+   "pushedAt": "2026-12-27T18:23:30Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -1478,14 +1478,14 @@
    "prs": 0,
    "release": null,
    "commit": {
-    "msg": "Merge pull request #1 from DrNoisewater/claude/clever-knuth-uk3sr9",
+    "msg": "Merge pull request #2 from DrNoisewater/claude/fervent-tesla-43o4xj",
     "date": "2026-12-27",
-    "url": "https://github.com/DrNoisewater/PuzzleBox/commit/77879120122db88cb60d0c66ea7f39a92e63f690"
+    "url": "https://github.com/DrNoisewater/PuzzleBox/commit/d501eff7d1b52ccb08a8c7673040ab7500a510dd"
    },
    "ci": {
     "state": "pass",
     "name": "Check the game",
-    "url": "https://github.com/DrNoisewater/PuzzleBox/actions/runs/52057520199",
+    "url": "https://github.com/DrNoisewater/PuzzleBox/actions/runs/52139617601",
     "date": "2026-12-27"
    },
    "weeks": [
@@ -1887,7 +1887,7 @@
    "desc": "",
    "created": "2026-10-26",
    "pushed": "2026-12-27",
-   "pushedAt": "2026-12-27T03:34:00Z",
+   "pushedAt": "2026-12-27T19:00:16Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1897,21 +1897,21 @@
    "issues": 0,
    "prs": 1,
    "release": {
-    "tag": "v4.66.2",
-    "date": "2026-12-26",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.66.2",
-    "downloads": 4
+    "tag": "v4.67.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.67.0",
+    "downloads": 2
    },
    "commit": {
-    "msg": "4.66.2: the Quest app draws again, and says so when an update doesn’t work (#118)",
-    "date": "2026-12-26",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/88775030005ddd64d991b43756e8788ae0c1b6e6"
+    "msg": "4.67.0: singing for everybody, honest progress, and singing in the headset (#119)",
+    "date": "2026-12-27",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/6c70bbdd85eedd14c11cfd1da1583cc97da81efe"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52023208715",
-    "date": "2026-12-26"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52154801554",
+    "date": "2026-12-27"
    },
    "weeks": [
     0,
@@ -2563,7 +2563,7 @@
    "desc": "",
    "created": "2026-12-22",
    "pushed": "2026-12-27",
-   "pushedAt": "2026-12-27T03:26:40Z",
+   "pushedAt": "2026-12-27T17:07:22Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -2581,12 +2581,12 @@
    "commit": {
     "msg": "Update numbers and pictures",
     "date": "2026-12-27",
-    "url": "https://github.com/DrNoisewater/Website/commit/e010d1bafd0fb53ac42120f058a8d1d87c1360be"
+    "url": "https://github.com/DrNoisewater/Website/commit/fdf35fef7858d6815b85240edc59c4e97b71034e"
    },
    "ci": {
     "state": "pass",
     "name": "Site",
-    "url": "https://github.com/DrNoisewater/Website/actions/runs/52050341335",
+    "url": "https://github.com/DrNoisewater/Website/actions/runs/52142297644",
     "date": "2026-12-27"
    },
    "weeks": [
