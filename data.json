@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T22:38:53.299Z",
+ "generated": "2026-12-29T07:21:41.897Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -206,8 +206,8 @@
    "weeks": [
     0,
     0,
-    0,
-    2,
+    1,
+    1,
     0,
     0,
     0,
@@ -277,7 +277,7 @@
     "tag": "v0.7.1",
     "date": "2026-12-28",
     "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.7.1",
-    "downloads": 9
+    "downloads": 19
    },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
@@ -597,8 +597,8 @@
     0,
     0,
     10,
-    0,
-    1
+    1,
+    0
    ]
   },
   "FengShui": {
@@ -795,8 +795,8 @@
    "weeks": [
     0,
     0,
-    0,
-    3,
+    1,
+    2,
     0,
     0,
     0,
@@ -945,8 +945,8 @@
     0,
     0,
     0,
-    0,
     4,
+    0,
     0,
     0,
     0,
@@ -1037,8 +1037,8 @@
     0,
     0,
     0,
-    12,
-    1
+    13,
+    0
    ]
   },
   "Magnitude": {
@@ -1119,8 +1119,8 @@
     0,
     0,
     0,
-    3,
-    3
+    4,
+    2
    ]
   },
   "MazeRunner": {
@@ -1886,8 +1886,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2026-12-28",
-   "pushedAt": "2026-12-28T22:02:41Z",
+   "pushed": "2026-12-29",
+   "pushedAt": "2026-12-29T03:42:52Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1897,21 +1897,21 @@
    "issues": 0,
    "prs": 1,
    "release": {
-    "tag": "v4.68.1",
-    "date": "2026-12-28",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.68.1",
+    "tag": "v4.69.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.69.0",
     "downloads": 3
    },
    "commit": {
-    "msg": "4.68.1: riffs save themselves, held notes stay whole, metal strings (#122)",
-    "date": "2026-12-28",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/72e880dfcd98c9f583db390b7db2107434d66eb6"
+    "msg": "4.69.0: the headset hands over by itself, knobs that turn like real ones, no holes in the song (#123)",
+    "date": "2026-12-29",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/bc2a9512dcc091cbe938cd9b8300d5c5c2e60876"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52362079531",
-    "date": "2026-12-28"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52441271647",
+    "date": "2026-12-29"
    },
    "weeks": [
     0,
@@ -1956,16 +1956,16 @@
     0,
     0,
     0,
-    0,
-    23,
-    118,
-    132,
-    57,
-    149,
+    1,
+    80,
+    74,
+    123,
+    78,
+    123,
     49,
-    2,
+    5,
     6,
-    17
+    16
    ]
   },
   "Stagehand-Experimental": {
@@ -2325,7 +2325,7 @@
     "tag": "v1.7.1",
     "date": "2026-12-23",
     "url": "https://github.com/DrNoisewater/Undertone/releases/tag/v1.7.1",
-    "downloads": 10
+    "downloads": 11
    },
    "commit": {
     "msg": "Merge pull request #11 from DrNoisewater/claude/hopeful-heisenberg-mf85eu",
@@ -2384,8 +2384,8 @@
     0,
     9,
     0,
-    4,
-    2,
+    6,
+    0,
     3,
     0,
     0,
@@ -2641,7 +2641,7 @@
     0,
     0,
     0,
-    68
+    69
    ]
   }
  }
