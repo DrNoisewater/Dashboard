@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T07:21:41.897Z",
+ "generated": "2026-12-29T17:23:19.225Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -277,7 +277,7 @@
     "tag": "v0.7.1",
     "date": "2026-12-28",
     "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.7.1",
-    "downloads": 19
+    "downloads": 23
    },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
@@ -1887,7 +1887,7 @@
    "desc": "",
    "created": "2026-10-26",
    "pushed": "2026-12-29",
-   "pushedAt": "2026-12-29T03:42:52Z",
+   "pushedAt": "2026-12-29T17:03:54Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1895,12 +1895,12 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 1,
+   "prs": 2,
    "release": {
     "tag": "v4.69.0",
     "date": "2026-12-29",
     "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.69.0",
-    "downloads": 3
+    "downloads": 4
    },
    "commit": {
     "msg": "4.69.0: the headset hands over by itself, knobs that turn like real ones, no holes in the song (#123)",
