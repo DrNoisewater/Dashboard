@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:08:12.760Z",
+ "generated": "2026-12-30T23:44:41.858Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -277,7 +277,7 @@
     "tag": "v0.7.1",
     "date": "2026-12-28",
     "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.7.1",
-    "downloads": 23
+    "downloads": 28
    },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
@@ -1887,7 +1887,7 @@
    "desc": "",
    "created": "2026-10-26",
    "pushed": "2026-12-30",
-   "pushedAt": "2026-12-30T20:30:26Z",
+   "pushedAt": "2026-12-30T22:07:04Z",
    "stars": 1,
    "pages": 0,
    "home": "",
@@ -1895,23 +1895,23 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 3,
+   "prs": 1,
    "release": {
-    "tag": "v4.69.0",
-    "date": "2026-12-29",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.69.0",
+    "tag": "v4.72.1",
+    "date": "2026-12-30",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.72.1",
     "downloads": 4
    },
    "commit": {
-    "msg": "4.70.0: Watch on real guitar teaches you the part (#124)",
-    "date": "2026-12-29",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/c42f0d70fd3c4ada9a0a7f9ed25565a456a96cc8"
+    "msg": "4.72.1: a tidier Songs page, and pedal sliders with only one slider (#127)",
+    "date": "2026-12-30",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/3d02c5425127bc7edcefa048c938eaad234307eb"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52441271647",
-    "date": "2026-12-29"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/52847502668",
+    "date": "2026-12-30"
    },
    "weeks": [
     0,
@@ -2230,7 +2230,7 @@
    "desc": "",
    "created": "2026-12-13",
    "pushed": "2026-12-30",
-   "pushedAt": "2026-12-30T18:38:58Z",
+   "pushedAt": "2026-12-30T21:10:12Z",
    "stars": 0,
    "pages": 0,
    "home": "",
@@ -2238,11 +2238,11 @@
    "fork": 0,
    "archived": 0,
    "issues": 0,
-   "prs": 1,
+   "prs": 0,
    "release": {
-    "tag": "v1.0.9",
-    "date": "2026-12-23",
-    "url": "https://github.com/DrNoisewater/tv-dashboard/releases/tag/v1.0.9",
+    "tag": "v1.0.10",
+    "date": "2026-12-30",
+    "url": "https://github.com/DrNoisewater/tv-dashboard/releases/tag/v1.0.10",
     "downloads": 0
    },
    "commit": {
@@ -2562,8 +2562,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-12-22",
-   "pushed": "2026-12-29",
-   "pushedAt": "2026-12-29T18:19:13Z",
+   "pushed": "2026-12-30",
+   "pushedAt": "2026-12-30T21:09:24Z",
    "stars": 0,
    "pages": 1,
    "home": "",
@@ -2580,11 +2580,11 @@
    },
    "commit": {
     "msg": "Update numbers and pictures",
-    "date": "2026-12-29",
-    "url": "https://github.com/DrNoisewater/Website/commit/a47f1aa24caf9045bf13100d97c439e698b1f777"
+    "date": "2026-12-30",
+    "url": "https://github.com/DrNoisewater/Website/commit/c93dd3852b9519cc469459eabd224a46fb32e74c"
    },
    "ci": {
-    "state": "running",
+    "state": "pass",
     "name": "Site",
     "url": "https://github.com/DrNoisewater/Website/actions/runs/52807938587",
     "date": "2026-12-30"
