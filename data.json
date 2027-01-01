@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T23:42:45.975Z",
+ "generated": "2027-01-01T07:10:52.593Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -169,8 +169,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0,
     2,
     0
@@ -277,7 +277,7 @@
     "tag": "v0.7.1",
     "date": "2026-12-28",
     "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.7.1",
-    "downloads": 28
+    "downloads": 30
    },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
@@ -338,8 +338,8 @@
     0,
     0,
     0,
-    0,
     5,
+    0,
     0,
     0,
     0
@@ -508,8 +508,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0,
     0
    ]
@@ -759,8 +759,8 @@
     0,
     0,
     0,
-    0,
     3,
+    0,
     0,
     0
    ]
@@ -1036,8 +1036,8 @@
     0,
     0,
     0,
-    3,
-    10,
+    7,
+    6,
     0
    ]
   },
@@ -1539,8 +1539,8 @@
     0,
     0,
     0,
-    0,
-    54
+    2,
+    52
    ]
   },
   "Remedy": {
@@ -1900,7 +1900,7 @@
     "tag": "v4.73.1",
     "date": "2026-12-31",
     "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.73.1",
-    "downloads": 3
+    "downloads": 4
    },
    "commit": {
     "msg": "4.73.1: fast songs and chord songs stay smooth (#129)",
@@ -1957,15 +1957,15 @@
     0,
     0,
     7,
-    100,
-    55,
-    143,
+    109,
+    64,
+    125,
     147,
-    40,
-    37,
+    62,
+    15,
     6,
-    11,
-    14
+    12,
+    15
    ]
   },
   "Stagehand-Experimental": {
@@ -2095,8 +2095,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -2640,7 +2640,7 @@
     0,
     0,
     0,
-    55,
+    56,
     16
    ]
   }
