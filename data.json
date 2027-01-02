@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T23:49:53.002Z",
+ "generated": "2027-01-02T06:42:02.926Z",
  "user": "DrNoisewater",
  "repos": {
   "3DSand": {
@@ -277,7 +277,7 @@
     "tag": "v0.7.1",
     "date": "2026-12-28",
     "url": "https://github.com/DrNoisewater/Courier/releases/tag/v0.7.1",
-    "downloads": 30
+    "downloads": 32
    },
    "commit": {
     "msg": "Add CI, auto-release on merge to main, Dependabot with auto-merge",
@@ -678,8 +678,8 @@
     0,
     0,
     0,
-    0,
     5,
+    0,
     0
    ]
   },
@@ -1036,8 +1036,8 @@
     0,
     0,
     0,
-    7,
-    6,
+    10,
+    3,
     0
    ]
   },
@@ -1118,8 +1118,8 @@
     0,
     0,
     0,
-    0,
-    6,
+    3,
+    3,
     0
    ]
   },
@@ -1173,8 +1173,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -1886,8 +1886,8 @@
    "lang": "JavaScript",
    "desc": "",
    "created": "2026-10-26",
-   "pushed": "2027-01-01",
-   "pushedAt": "2027-01-01T16:15:14Z",
+   "pushed": "2027-01-02",
+   "pushedAt": "2027-01-02T01:43:21Z",
    "stars": 2,
    "pages": 0,
    "home": "",
@@ -1897,21 +1897,21 @@
    "issues": 9,
    "prs": 1,
    "release": {
-    "tag": "v4.74.0",
-    "date": "2027-01-01",
-    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.74.0",
-    "downloads": 6
+    "tag": "v4.75.0",
+    "date": "2027-01-02",
+    "url": "https://github.com/DrNoisewater/Stagehand/releases/tag/v4.75.0",
+    "downloads": 3
    },
    "commit": {
-    "msg": "4.74.0: capo songs, a Watch sign, lighter splitting, a pin on the quick menu, new Tab and Waveform (#139)",
-    "date": "2027-01-01",
-    "url": "https://github.com/DrNoisewater/Stagehand/commit/74026aa394071782899e3d42f38698da3e2a470a"
+    "msg": "4.75.0: a new App tour, one-screen Getting started, credits, hear a song before you get it, a smarter song finder (#140)",
+    "date": "2027-01-02",
+    "url": "https://github.com/DrNoisewater/Stagehand/commit/9347c4c84acd428ec5699d0817c8ddd952891141"
    },
    "ci": {
     "state": "pass",
     "name": "Release",
-    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/53163308097",
-    "date": "2027-01-01"
+    "url": "https://github.com/DrNoisewater/Stagehand/actions/runs/53229723560",
+    "date": "2027-01-02"
    },
    "weeks": [
     0,
@@ -1957,15 +1957,15 @@
     0,
     0,
     7,
-    109,
-    64,
-    125,
+    111,
+    104,
+    83,
     147,
-    62,
-    15,
+    74,
+    3,
     6,
-    12,
-    15
+    15,
+    13
    ]
   },
   "Stagehand-Experimental": {
@@ -2640,7 +2640,7 @@
     0,
     0,
     0,
-    56,
+    57,
     16
    ]
   }
